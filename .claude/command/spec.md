@@ -1,0 +1,77 @@
+---
+description: Create a feature spec file and branch for the AI Use-Case Tracker from a short idea
+argument-hint: Short feature description (e.g. "login and sign up")
+allowed-tools: Read, Write, Glob, Bash(git status:*), Bash(git branch:*), Bash(git switch:*)
+---
+
+You are helping to spin up a new feature spec for the AI Use-Case Tracker application, from a short idea provided in the user input below. Always adhere to any rules or requirements set out in any CLAUDE.md files when responding.
+
+The full homework requirements are in the spec/ folder (project-spec.pdf). Read them before writing the spec. Every feature must match those requirements exactly, because the app is graded against them.
+
+User input: $ARGUMENTS
+
+## High level behavior
+
+Your job will be to turn the user input above into:
+
+- A human friendly feature title in kebab-case (e.g. use-case-form)
+- A safe git branch name not already taken (e.g. feature/use-case-form)
+- A detailed markdown spec file under the spec/ directory
+
+Then save the spec file to disk and print a short summary of what you did.
+
+## Step 1. Check the current branch
+
+Check the current Git branch with `git status`, and abort this entire process if there are any uncommitted, unstaged, or untracked files in the working directory. Tell the user to commit or stash changes before proceeding, and DO NOT GO ANY FURTHER.
+
+## Step 2. Parse the arguments
+
+From `$ARGUMENTS`, extract:
+
+1. `feature_title`
+   - A short, human readable title in Title Case.
+   - Example: "Manager Review List".
+
+2. `feature_slug`
+   - A git safe slug.
+   - Rules:
+     - Lowercase
+     - Kebab-case
+     - Only `a-z`, `0-9` and `-`
+     - Replace spaces and punctuation with `-`
+     - Collapse multiple `-` into one
+     - Trim `-` from start and end
+     - Maximum length 40 characters
+   - Example: `auth`, `use-case-form`, `manager-review`, `dashboard`.
+
+3. `branch_name`
+   - Format: `feature/<feature_slug>`
+   - Example: `feature/manager-review`.
+
+If you cannot infer a sensible `feature_title` and `feature_slug`, ask the user to clarify instead of guessing.
+
+## Step 3. Switch to a new Git branch
+
+Before making any content, switch to a new Git branch from `main` using the `branch_name` derived from `$ARGUMENTS`. If the branch name is already taken (check with `git branch`), append a version number to it: e.g. `feature/manager-review-01`.
+
+## Step 4. Draft the spec content
+
+Create a markdown spec document that Plan mode can use directly and save it as `spec/<feature_slug>.md`. Use the exact structure defined in the spec template file here: @spec/template.md.
+
+When filling in the template:
+
+- Use only the table and column names from the project spec: `departments`, `profiles`, `use_cases`.
+- Say which role the feature is for: employee, manager, or both.
+- Name every security rule the feature depends on. Security lives in the database (Row Level Security and triggers), never only in the frontend.
+- Copy the matching checks from the "Submission and evaluation" checklist in the project spec into the acceptance criteria.
+- Do not add technical implementation details such as code examples.
+
+## Step 5. Final output to the user
+
+After the file is saved, respond to the user with a short summary in this exact format:
+
+Branch: <branch_name>
+Spec file: spec/<feature_slug>.md
+Title: <feature_title>
+
+Do not repeat the full spec in the chat output unless the user explicitly asks to see it. The main goal is to save the spec file and report where it lives and what branch name to use.
