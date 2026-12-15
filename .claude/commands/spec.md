@@ -1,12 +1,12 @@
 ---
-description: Create a feature spec file and branch for the AI Use-Case Tracker from a short idea
-argument-hint: Short feature description (e.g. "login and sign up")
+description: Create a feature spec file and branch for the Aventra Go travel agency app from a short idea
+argument-hint: Short feature description (e.g. "tour booking form")
 allowed-tools: Read, Write, Glob, Bash(git status:*), Bash(git branch:*), Bash(git switch:*)
 ---
 
-You are helping to spin up a new feature spec for the AI Use-Case Tracker application, from a short idea provided in the user input below. Always adhere to any rules or requirements set out in any CLAUDE.md files when responding.
+You are helping to spin up a new feature spec for the Aventra Go travel agency web application, from a short idea provided in the user input below. Always adhere to any rules or requirements set out in any CLAUDE.md files when responding.
 
-The full homework requirements are in the spec/ folder (project-spec.pdf). Read them before writing the spec. Every feature must match those requirements exactly, because the app is graded against them.
+The full project requirements are in spec/project-spec.md. Read them before writing the spec. Every feature must match those requirements.
 
 User input: $ARGUMENTS
 
@@ -14,8 +14,8 @@ User input: $ARGUMENTS
 
 Your job will be to turn the user input above into:
 
-- A human friendly feature title in kebab-case (e.g. use-case-form)
-- A safe git branch name not already taken (e.g. feature/use-case-form)
+- A human friendly feature title in kebab-case (e.g. booking-form)
+- A safe git branch name not already taken (e.g. feature/booking-form)
 - A detailed markdown spec file under the spec/ directory
 
 Then save the spec file to disk and print a short summary of what you did.
@@ -30,7 +30,7 @@ From `$ARGUMENTS`, extract:
 
 1. `feature_title`
    - A short, human readable title in Title Case.
-   - Example: "Manager Review List".
+   - Example: "Admin Booking Review".
 
 2. `feature_slug`
    - A git safe slug.
@@ -42,17 +42,17 @@ From `$ARGUMENTS`, extract:
      - Collapse multiple `-` into one
      - Trim `-` from start and end
      - Maximum length 40 characters
-   - Example: `auth`, `use-case-form`, `manager-review`, `dashboard`.
+   - Example: `auth`, `tours-list`, `booking-form`, `admin-bookings`, `dashboard`.
 
 3. `branch_name`
    - Format: `feature/<feature_slug>`
-   - Example: `feature/manager-review`.
+   - Example: `feature/admin-bookings`.
 
 If you cannot infer a sensible `feature_title` and `feature_slug`, ask the user to clarify instead of guessing.
 
 ## Step 3. Switch to a new Git branch
 
-Before making any content, switch to a new Git branch from `main` using the `branch_name` derived from `$ARGUMENTS`. If the branch name is already taken (check with `git branch`), append a version number to it: e.g. `feature/manager-review-01`.
+Before making any content, switch to a new Git branch from `main` using the `branch_name` derived from `$ARGUMENTS`. If the branch name is already taken (check with `git branch`), append a version number to it: e.g. `feature/admin-bookings-01`.
 
 ## Step 4. Draft the spec content
 
@@ -60,10 +60,10 @@ Create a markdown spec document that Plan mode can use directly and save it as `
 
 When filling in the template:
 
-- Use only the table and column names from the project spec: `departments`, `profiles`, `use_cases`.
-- Say which role the feature is for: employee, manager, or both.
+- Use only the table and column names from the project spec: `destinations`, `profiles`, `tours`, `bookings`.
+- Say which role the feature is for: customer, admin, or both.
 - Name every security rule the feature depends on. Security lives in the database (Row Level Security and triggers), never only in the frontend.
-- Copy the matching checks from the "Submission and evaluation" checklist in the project spec into the acceptance criteria.
+- Copy the matching checks from the acceptance checklist in the project spec into the acceptance criteria.
 - Do not add technical implementation details such as code examples.
 
 ## Step 5. Final output to the user

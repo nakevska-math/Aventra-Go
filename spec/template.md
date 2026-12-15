@@ -8,17 +8,17 @@ One or two sentences: what this feature does and why the app needs it.
 
 ## Role
 
-Who uses this feature: employee, manager, or both.
+Who uses this feature: customer, admin, or both.
 
 ## User stories
 
-- As an <employee / manager>, I want to <action>, so that <benefit>.
+- As a <customer / admin>, I want to <action>, so that <benefit>.
 
 ## Functional requirements
 
 - What the user can do, step by step.
-- Required fields, allowed values and validation (e.g. title is required, hours saved is 0 or more).
-- What happens after each action (e.g. the new use case appears in My use cases with status Idea).
+- Required fields, allowed values and validation (e.g. number of travelers is 1 or more).
+- What happens after each action (e.g. the new booking appears in My bookings with status Pending).
 
 ## Data
 
@@ -32,7 +32,7 @@ New columns or tables needed, if any (the existing table and column names must n
 
 - Which Row Level Security policies this feature depends on.
 - What a user must NOT be able to do, even from the browser console.
-- Any trigger or database function needed (e.g. employees cannot change status or manager_comment).
+- Any trigger or database function needed (e.g. customers cannot change status or admin_comment).
 
 ## Pages and UI
 
@@ -43,7 +43,7 @@ New columns or tables needed, if any (the existing table and column names must n
 ## Acceptance criteria
 
 - [ ] Check that can be tested by hand in the browser.
-- [ ] Matching checks from the "Submission and evaluation" list in the project spec.
+- [ ] Matching checks from the acceptance checklist in the project spec.
 - [ ] Works on the live Netlify link, and refreshing the page does not return a 404.
 
 ## Out of scope

@@ -1,0 +1,49 @@
+# Aventra Go — Travel Agency
+
+## Project
+Web app for the Aventra Go travel agency. Customers browse tours and make bookings.
+An admin manages tours and bookings and sees a dashboard.
+Project requirements: spec/project-spec.md (if present). Feature specs: spec/<feature>.md.
+
+## Stack
+- HTML, CSS and plain JavaScript (no React)
+- Vite as the dev server and build tool
+- Supabase: Auth (email and password) and Postgres database, through supabase-js
+- Netlify for hosting, deployed automatically from the main branch
+
+## Folder structure
+- index.html – main page
+- css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
+- js/main.js – page behaviour
+- js/supabaseClient.js – Supabase connection, reads the keys from .env
+- public/_redirects – Netlify rule: /*  /index.html  200
+- supabase/migrations/ – SQL for tables, triggers and RLS policies
+- spec/ – spec template and feature specs
+- .claude/commands/spec.md – /spec command that creates a feature spec and branch
+- .claude/skills/ – custom skills for repeated tasks
+- .env – secret keys, never committed
+- .env.example – variable names without values
+
+## Roles
+- customer: every new sign-up. Sees tours, creates and manages only their own bookings.
+- admin: set by hand in the Supabase dashboard, never chosen by the user. Sees all bookings, changes status, adds comments, manages tours, sees the dashboard.
+
+## Database tables
+destinations, profiles, tours, bookings. Do not rename them.
+
+## Commands
+- npm install – install dependencies
+- npm run dev – run the site locally
+- npm run build – build for production
+
+## Rules
+- I am a beginner. Explain every step simply, in Macedonian, with key technical terms in English followed by the Macedonian translation.
+- Show me a plan and wait for my approval before changing files.
+- Security lives in the database (Row Level Security and triggers), never only in the frontend.
+- The frontend uses only the Supabase anon key. Never use the service_role key anywhere in the code.
+- Never commit .env. Keep .env.example up to date with variable names and no values.
+- Each feature gets its own branch: feature/<name>. Merge into main through a pull request on GitHub.
+- The main branch must always work.
+- Commit often, with messages that say what changed.
+- Keep the existing Aventra Go design.
+- Update this file when the project changes.
