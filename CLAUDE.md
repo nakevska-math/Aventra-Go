@@ -13,8 +13,12 @@ Project requirements: spec/project-spec.md (if present). Feature specs: spec/<fe
 
 ## Folder structure
 - index.html – main page
+- login.html – log in page (email and password)
+- signup.html – sign up page (full name, email, password)
+- vite.config.js – tells Vite to build every HTML page (add new pages here)
 - css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
-- js/main.js – page behaviour
+- js/main.js – home page behaviour
+- js/auth.js – sign up, log in, log out and the user name in the header
 - js/supabaseClient.js – Supabase connection, reads the keys from .env
 - public/_redirects – Netlify rule: /*  /index.html  200
 - supabase/migrations/ – SQL for tables, triggers and RLS policies
