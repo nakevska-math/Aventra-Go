@@ -6,7 +6,7 @@ allowed-tools: Read, Write, Glob, Bash(git status:*), Bash(git branch:*), Bash(g
 
 You are helping to spin up a new feature spec for the Aventra Go travel agency web application, from a short idea provided in the user input below. Always adhere to any rules or requirements set out in any CLAUDE.md files when responding.
 
-The full project requirements are in spec/project-spec.md. Read them before writing the spec. Every feature must match those requirements.
+The project requirements are in CLAUDE.md (stack, roles, database tables and rules). Read it, and the existing feature specs in spec/, before writing the spec. Every feature must match those requirements.
 
 User input: $ARGUMENTS
 
@@ -60,10 +60,10 @@ Create a markdown spec document that Plan mode can use directly and save it as `
 
 When filling in the template:
 
-- Use only the table and column names from the project spec: `destinations`, `profiles`, `tours`, `bookings`.
+- Use only the table names listed in CLAUDE.md: `destinations`, `profiles`, `tours`, `bookings`, and only columns that exist in `supabase/migrations/`.
 - Say which role the feature is for: customer, admin, or both.
 - Name every security rule the feature depends on. Security lives in the database (Row Level Security and triggers), never only in the frontend.
-- Copy the matching checks from the acceptance checklist in the project spec into the acceptance criteria.
+- Write acceptance criteria for this feature that can be tested by hand in the browser, including at least one security check (for example: a customer sees only their own bookings).
 - Do not add technical implementation details such as code examples.
 
 ## Step 5. Final output to the user

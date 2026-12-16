@@ -43,7 +43,7 @@ New columns or tables needed, if any (the existing table and column names must n
 ## Acceptance criteria
 
 - [ ] Check that can be tested by hand in the browser.
-- [ ] Matching checks from the acceptance checklist in the project spec.
+- [ ] Security check that can be tested by hand (for example: a customer cannot see another customer's bookings).
 - [ ] Works on the live Netlify link, and refreshing the page does not return a 404.
 
 ## Out of scope
