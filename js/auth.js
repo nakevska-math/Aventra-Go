@@ -101,6 +101,7 @@ function initSignUp(form) {
     setLoading(form, false);
 
     if (error) {
+      console.error("Sign up failed:", error);
       showMessage(friendlyError(error));
       return;
     }
@@ -147,6 +148,7 @@ function initLogIn(form) {
     setLoading(form, false);
 
     if (error) {
+      console.error("Log in failed:", error);
       showMessage(friendlyError(error));
       return;
     }
