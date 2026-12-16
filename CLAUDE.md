@@ -3,7 +3,7 @@
 ## Project
 Web app for the Aventra Go travel agency. Customers browse tours and make bookings.
 An admin manages tours and bookings and sees a dashboard.
-Project requirements: spec/project-spec.md (if present). Feature specs: spec/<feature>.md.
+Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 
 ## Stack
 - HTML, CSS and plain JavaScript (no React)
