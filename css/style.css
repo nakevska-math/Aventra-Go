@@ -569,3 +569,71 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; gap: 0.75rem; }
 }
+
+/* =========================================
+   Authentication — header user area
+   ========================================= */
+.auth-area { display: flex; align-items: center; gap: 1rem; }
+.auth-area:empty { display: none; }
+
+.auth-user { color: var(--white); font-size: 0.95rem; transition: color 0.3s; white-space: nowrap; }
+.auth-user-name { font-weight: 600; }
+.is-scrolled .auth-user { color: var(--ink); }
+
+/* Ghost buttons are white over the hero image, teal once the header is solid */
+.site-header:not(.is-scrolled) .auth-area .btn-ghost { color: var(--white); border-color: rgba(255, 255, 255, 0.85); }
+.site-header:not(.is-scrolled) .auth-area .btn-ghost:hover { background: var(--white); color: var(--navy); }
+.auth-area .btn:disabled { opacity: 0.6; cursor: default; }
+
+/* =========================================
+   Authentication — login and sign up pages
+   ========================================= */
+.auth-page { background: var(--sand); }
+
+.auth-back { color: var(--teal); font-weight: 500; text-decoration: none; }
+.auth-back:hover { text-decoration: underline; }
+
+.auth-main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 7rem 1.25rem 3rem;
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2.25rem;
+}
+.auth-title { font-size: clamp(1.8rem, 4vw, 2.3rem); }
+.auth-lead { color: var(--muted); margin-bottom: 1.75rem; }
+
+.auth-form { display: grid; gap: 1.1rem; }
+.auth-form .btn { margin-top: 0.4rem; }
+.auth-form .btn:disabled { opacity: 0.7; cursor: wait; transform: none; box-shadow: none; }
+.field-hint { color: var(--muted); font-size: 0.8rem; }
+
+.auth-message {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+}
+.auth-message--error { background: #fdecea; color: var(--error); }
+.auth-message--success { background: #e6f3f4; color: var(--teal-dark); }
+
+.auth-switch { margin: 1.5rem 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
+.auth-switch a { color: var(--teal); font-weight: 600; }
+
+@media (max-width: 820px) {
+  /* Inside the white mobile menu */
+  .auth-area { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .auth-user { color: var(--ink); }
+  .site-header:not(.is-scrolled) .auth-area .btn-ghost { color: var(--teal); border-color: var(--teal); }
+}
+
+@media (max-width: 600px) {
+  .auth-card { padding: 2rem 1.4rem; }
+}
