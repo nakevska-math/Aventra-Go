@@ -12,7 +12,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - Vercel for hosting, deployed automatically from the main branch
 
 ## Folder structure
-- index.html – main page
+- index.html – main page; the header shows only "Log in" and "Sign up" (or the user area) and a hamburger menu (☰, on every screen size) with Destinations, Tours, Why us, Reviews and "Book a trip"; no quick search in the hero
 - login.html – log in page (email and password, eye button to show or hide the password)
 - signup.html – sign up page (full name, email, password, eye button to show or hide the password)
 - Footer: every page has a link to the GitHub repository https://github.com/nakevska-math/Aventra-Go (index.html in its big footer, the other pages in a small footer)
@@ -22,7 +22,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - Admin area: the header shows one "Admin" link (admins only) that opens admin-dashboard.html; on the admin pages the header shows only the name, "Admin" and "Log out"; both admin pages have the tabs "Overview" and "Bookings"
 - vite.config.js – tells Vite to build every HTML page (add new pages here)
 - css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
-- js/main.js – home page behaviour
+- js/main.js – home page behaviour (hamburger menu open/close, sticky header, reviews slider)
 - js/auth.js – sign up, log in, log out, the user name, "My bookings" link and (admins only) one "Admin" link in the header, the show/hide password button and the year in the small footer
 - js/booking.js – booking form on the home page, saves a new booking to Supabase
 - js/my-bookings.js – My bookings page: list, edit and delete own Pending bookings

@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* ---------- Mobile navigation ---------- */
+  /* ---------- Hamburger menu (all screen sizes) ---------- */
   const navToggle = $(".nav-toggle");
   const nav = $("#site-nav");
 
@@ -34,7 +34,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   navToggle.addEventListener("click", () => setNav(!nav.classList.contains("is-open")));
   $$("a", nav).forEach((link) => link.addEventListener("click", () => setNav(false)));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      setNav(false);
+      navToggle.focus();
+    }
+  });
+  // A click anywhere outside the menu and the ☰ button closes the menu
+  document.addEventListener("click", (e) => {
+    if (!nav.contains(e.target) && !navToggle.contains(e.target)) setNav(false);
+  });
 
   /* ---------- Highlight current section in nav ---------- */
   const navLinks = $$('.site-nav a[href^="#"]:not(.btn)');
@@ -67,22 +76,6 @@ document.addEventListener("DOMContentLoaded", () => {
   $$(".reveal").forEach((el, i) => {
     el.style.transitionDelay = `${(i % 3) * 90}ms`;
     revealObserver.observe(el);
-  });
-
-  /* ---------- Hero quick search: fills Travelers in the booking form ---------- */
-  // The booking form itself (tours, saving to Supabase) lives in js/booking.js.
-  // The destination of the quick search is not used by the booking form.
-  const travelersInput = $("#travelers");
-  $("#quick-search").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const travelers = Number($("#qs-travelers").value);
-    if (Number.isInteger(travelers) && travelers >= 1) {
-      travelersInput.value = Math.min(travelers, 20);
-      // js/booking.js listens for "change" and updates the price summary
-      travelersInput.dispatchEvent(new Event("change"));
-    }
-    $("#book").scrollIntoView({ behavior: "smooth" });
-    showToast("We've filled in the number of travelers for you ✈️");
   });
 
   /* ---------- Reviews slider ---------- */

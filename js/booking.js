@@ -297,7 +297,7 @@ document.addEventListener("click", (e) => {
   if (btn) chooseTour(btn.dataset.tourId);
 });
 
-// The hero "Quick search" in js/main.js changes Travelers; keep the price up to date
+// Keep the price up to date when the number of travelers changes
 travelersInput.addEventListener("change", updateSummary);
 
 // Logged in or out (also when it changes in another tab)

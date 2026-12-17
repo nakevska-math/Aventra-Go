@@ -22,19 +22,23 @@
         Aventra<span>Go</span>
       </a>
 
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav">
-        <a href="#destinations">Destinations</a>
-        <a href="#tours">Tours</a>
-        <a href="#why">Why us</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#book" class="btn btn-small">Book a trip</a>
+      <div class="header-actions">
         <!-- Filled by js/auth.js: "Log in / Sign up" or the user's name + "Log out" -->
         <div class="auth-area" id="auth-area" aria-live="polite"></div>
-      </nav>
+
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <!-- Hamburger menu: opened and closed by js/main.js -->
+        <nav class="site-nav" id="site-nav" aria-label="Main menu">
+          <a href="#destinations">Destinations</a>
+          <a href="#tours">Tours</a>
+          <a href="#why">Why us</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#book" class="btn btn-small">Book a trip</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -46,26 +50,6 @@
         <p class="eyebrow">Tailor-made journeys since 2012</p>
         <h1>Go further.<br />Travel <em>better.</em></h1>
         <p class="lead">From sun-soaked islands to mountain trails, Aventra Go plans the trip and handles the details so you can enjoy the journey.</p>
-
-        <form class="quick-search" id="quick-search" aria-label="Quick trip search">
-          <label>
-            <span>Where to?</span>
-            <select id="qs-destination">
-              <option value="">Any destination</option>
-              <option>Santorini, Greece</option>
-              <option>Kyoto, Japan</option>
-              <option>Bali, Indonesia</option>
-              <option>Swiss Alps, Switzerland</option>
-              <option>Marrakech, Morocco</option>
-              <option>Patagonia, Argentina</option>
-            </select>
-          </label>
-          <label>
-            <span>Travelers</span>
-            <input type="number" id="qs-travelers" min="1" max="20" value="2" />
-          </label>
-          <button type="submit" class="btn">Plan my trip</button>
-        </form>
 
         <ul class="hero-stats">
           <li><strong>12k+</strong> happy travelers</li>
