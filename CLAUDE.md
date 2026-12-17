@@ -3,7 +3,7 @@
 ## Project
 Web app for the Aventra Go travel agency. Customers browse tours and make bookings.
 An admin manages tours and bookings and sees a dashboard.
-Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.git switch main
+Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 
 ## Stack
 - HTML, CSS and plain JavaScript (no React)
@@ -31,6 +31,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.gi
 - spec/ – spec template and feature specs
 - .claude/commands/spec.md – /spec command that creates a feature spec and branch
 - .claude/skills/ – custom skills for repeated tasks
+- .claude/skills/new-dashboard-card/SKILL.md – skill for adding a new number card to the admin dashboard (query, RLS, design, testing)
 - .env – secret keys, never committed
 - .env.example – variable names without values
 
