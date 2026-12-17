@@ -3,13 +3,13 @@
 ## Project
 Web app for the Aventra Go travel agency. Customers browse tours and make bookings.
 An admin manages tours and bookings and sees a dashboard.
-Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
+Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.git switch main
 
 ## Stack
 - HTML, CSS and plain JavaScript (no React)
 - Vite as the dev server and build tool
 - Supabase: Auth (email and password) and Postgres database, through supabase-js
-- Netlify for hosting, deployed automatically from the main branch
+- Vercel for hosting, deployed automatically from the main branch
 
 ## Folder structure
 - index.html – main page
@@ -20,7 +20,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - js/main.js – home page behaviour
 - js/auth.js – sign up, log in, log out and the user name in the header
 - js/supabaseClient.js – Supabase connection, reads the keys from .env
-- public/_redirects – Netlify rule: /*  /index.html  200
+- vercel.json – Vercel rule: send unknown paths to /index.html
 - supabase/migrations/ – SQL for tables, triggers and RLS policies
 - spec/ – spec template and feature specs
 - .claude/commands/spec.md – /spec command that creates a feature spec and branch

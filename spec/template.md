@@ -44,7 +44,7 @@ New columns or tables needed, if any (the existing table and column names must n
 
 - [ ] Check that can be tested by hand in the browser.
 - [ ] Security check that can be tested by hand (for example: a customer cannot see another customer's bookings).
-- [ ] Works on the live Netlify link, and refreshing the page does not return a 404.
+- [ ] Works on the live Vercel link, and refreshing the page does not return a 404.
 
 ## Out of scope
 
