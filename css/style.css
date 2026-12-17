@@ -251,13 +251,8 @@ p  { margin: 0 0 1em; }
   object-fit: cover;
 }
 
-/* Pink (--blush) layer on top, so the navy hero text stays readable */
-.hero-reel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, rgba(255, 214, 220, 0.94) 0%, rgba(255, 214, 220, 0.75) 55%, rgba(255, 214, 220, 0.4) 100%);
-}
+/* No layer over the photos: they show in full colour, like on the destination cards.
+   The text sits on its own pink panel (.hero-panel) so it stays readable. */
 
 @media (prefers-reduced-motion: reduce) {
   /* Paused, not removed: the row stays on screen as a still picture */
@@ -265,6 +260,17 @@ p  { margin: 0 0 1em; }
 }
 
 .hero-content { position: relative; max-width: 1180px; }
+/* Pink panel behind the hero text, so the navy text reads over the bright photos */
+.hero-panel {
+  width: fit-content;
+  max-width: 640px;
+  padding: 2.25rem 2.5rem;
+  background: rgba(255, 214, 220, 0.88); /* --blush */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
 .hero h1 { color: var(--navy); max-width: 14ch; }
 /* Highlighter stripe in --salmon behind the italic word */
 .hero h1 em {
@@ -680,6 +686,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .section { padding: 4.5rem 0; }
   .dest-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
   .hero-stats { gap: 1.5rem; }
+  .hero-panel { padding: 1.5rem 1.4rem; }
   .features { grid-template-columns: 1fr; }
   .booking-form { padding: 1.6rem; }
   .form-row,
