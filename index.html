@@ -97,16 +97,8 @@
         <p class="tour-count" id="tour-count" aria-live="polite"></p>
         <div class="tour-status" id="tour-status" role="status">Loading tours…</div>
 
-        <!-- Filled by js/tours.js with one card per tour from the database (card deck: js/cardDeck.js) -->
-        <div class="dest-deck-wrap">
-          <div class="dest-deck tour-deck" id="tour-deck" hidden tabindex="0" role="region" aria-roledescription="card deck" aria-label="Tours. Use the left and right arrow keys to browse, Enter to book the tour."></div>
-          <p class="visually-hidden" id="tour-live" aria-live="polite"></p>
-          <div class="review-controls" id="tour-controls" hidden>
-            <button class="round-btn" id="tour-prev" type="button" aria-label="Previous tour">←</button>
-            <div class="dots" id="tour-dots"></div>
-            <button class="round-btn" id="tour-next" type="button" aria-label="Next tour">→</button>
-          </div>
-        </div>
+        <!-- Filled by js/tours.js with one card per tour from the database -->
+        <div class="tour-grid" id="tour-grid"></div>
       </div>
     </section>
 

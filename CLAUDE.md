@@ -28,10 +28,8 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - js/my-bookings.js – My bookings page: list, edit and delete own Pending bookings
 - js/admin-dashboard.js – Admin dashboard (Overview): reads bookings and tours with RLS and calculates the numbers in the browser (no views or migrations)
 - js/admin-bookings.js – Admin bookings page: list all bookings, filter by status, destination and tour, change status and admin comment
-- js/tours.js – tours on the home page as a card deck (one tour at a time, destination photo on top, details below), loaded from Supabase, with a destination filter; clicking a card or "Book →" selects the tour in the booking form
-- js/destinations.js – destination card deck on the home page, loaded from Supabase; clicking a card filters the tours list
-- js/cardDeck.js – shared stacked card deck (drag, arrows, dots, keyboard) used by js/destinations.js and js/tours.js
-- js/destinationImages.js – shared destination photos (image_url or a default photo per destination)
+- js/tours.js – tours list on the home page, loaded from Supabase, with a destination filter
+- js/destinations.js – destination card deck on the home page (drag, arrows, dots), loaded from Supabase; clicking a card filters the tours list
 - js/supabaseClient.js – Supabase connection, reads the keys from .env
 - vercel.json – Vercel rule: send unknown paths to /index.html
 - supabase/migrations/ – SQL for tables, triggers and RLS policies, and seed data (run by hand in the Supabase SQL Editor, in number order). 005_lock_booking_price.sql: total_price is calculated only on insert or when travelers or tour_id change. 006_destination_cards.sql: adds destinations.image_url (photo of the destination card). 007_sample_bookings.sql: 12 demo bookings (note starts with "[demo N]") for the existing customer profiles; sign up demo customers first
