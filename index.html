@@ -148,9 +148,15 @@
         <form class="booking-form" id="booking-form" novalidate>
           <!-- Shown by js/booking.js when nobody is logged in -->
           <div class="booking-login" id="booking-login" hidden>
-            <p>Please log in to book a trip.</p>
-            <a href="/login.html" class="btn btn-small">Log in</a>
-            <a href="/signup.html" class="btn btn-small btn-ghost">Sign up</a>
+            <span class="booking-login-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </span>
+            <h3 class="booking-login-title">Please log in to book a trip</h3>
+            <p class="booking-login-text">Create a free account or log in to choose your tour and book.</p>
+            <div class="booking-login-actions">
+              <a href="/login.html" class="btn">Log in</a>
+              <a href="/signup.html" class="btn btn-ghost">Sign up</a>
+            </div>
           </div>
 
           <!-- disabled until js/booking.js knows the user is logged in and the tours are loaded -->

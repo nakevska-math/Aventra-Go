@@ -580,18 +580,45 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .booking-fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 1.1rem; }
 .booking-fields:disabled { opacity: 0.55; }
 .booking-form .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
+/* Login notice: a centred white card (lock icon, title, short line, two buttons) */
 .booking-login {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.2rem;
-  background: var(--sand);
-  border-left: 4px solid var(--coral);
-  border-radius: var(--radius-sm);
+  text-align: center;
+  padding: 2rem 1.75rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
 }
 .booking-login[hidden] { display: none; }
-.booking-login p { flex-basis: 100%; margin: 0; font-weight: 600; color: var(--navy); }
+.booking-login-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--coral-light);
+  color: var(--coral-text);
+}
+.booking-login-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-body);
+  font-size: 1.375rem; /* 22px */
+  font-weight: 700;
+  color: var(--navy);
+}
+.booking-login-text { margin: 0 0 1.4rem; max-width: 36ch; color: var(--muted); }
+.booking-login-actions { display: flex; justify-content: center; gap: 0.75rem; }
+.booking-login-actions .btn { min-width: 8.5rem; }
+@media (max-width: 600px) {
+  .booking-login { padding: 1.75rem 1.25rem; }
+  .booking-login-actions { flex-direction: column; align-self: stretch; }
+  .booking-login-actions .btn { width: 100%; }
+}
 .price-summary {
   margin: 0;
   padding: 0.85rem 1rem;
