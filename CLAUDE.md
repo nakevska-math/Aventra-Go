@@ -16,14 +16,17 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - login.html – log in page (email and password)
 - signup.html – sign up page (full name, email, password)
 - my-bookings.html – the logged-in user's own bookings (logged out -> login.html)
-- admin-bookings.html – admin only: all bookings, filters, change status and comment (logged out -> login.html, customer -> "no access" message)
+- admin-dashboard.html – admin only, tab "Overview": 4 number cards (revenue from Confirmed, active bookings, travelers, tours) and sections with CSS bars (bookings per status, travelers per destination, most booked tours, latest 5 bookings) (logged out -> login.html, customer -> "no access" message)
+- admin-bookings.html – admin only, tab "Bookings": all bookings, filters (status, destination, tour), change status and comment (logged out -> login.html, customer -> "no access" message)
+- Admin area: the header shows one "Admin" link (admins only) that opens admin-dashboard.html; both admin pages have the tabs "Overview" and "Bookings"
 - vite.config.js – tells Vite to build every HTML page (add new pages here)
 - css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
 - js/main.js – home page behaviour
-- js/auth.js – sign up, log in, log out, the user name, "My bookings" link and (admins only) "Admin bookings" link in the header
+- js/auth.js – sign up, log in, log out, the user name, "My bookings" link and (admins only) one "Admin" link in the header
 - js/booking.js – booking form on the home page, saves a new booking to Supabase
 - js/my-bookings.js – My bookings page: list, edit and delete own Pending bookings
-- js/admin-bookings.js – Admin bookings page: list all bookings, filter by status and tour, change status and admin comment
+- js/admin-dashboard.js – Admin dashboard (Overview): reads bookings and tours with RLS and calculates the numbers in the browser (no views or migrations)
+- js/admin-bookings.js – Admin bookings page: list all bookings, filter by status, destination and tour, change status and admin comment
 - js/tours.js – tours list on the home page, loaded from Supabase, with a destination filter
 - js/supabaseClient.js – Supabase connection, reads the keys from .env
 - vercel.json – Vercel rule: send unknown paths to /index.html
