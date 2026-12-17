@@ -475,6 +475,31 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .field.has-error input,
 .field.has-error select { border-color: var(--error); }
 .error { color: var(--error); font-size: 0.82rem; min-height: 1em; }
+
+/* Password field with an eye button (login and sign up) */
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 3rem; }
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.password-toggle:hover { color: var(--teal); background: rgba(18, 112, 122, 0.08); }
+.password-toggle:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.password-toggle .icon-eye-off { display: none; }
+.password-toggle[data-visible="true"] .icon-eye { display: none; }
+.password-toggle[data-visible="true"] .icon-eye-off { display: block; }
 .error:empty { display: none; }
 
 .radio-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -574,6 +599,10 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 }
 .footer-bottom p { margin: 0; }
 .footer-bottom a { margin: 0; }
+.footer-links { display: flex; gap: 1.5rem; }
+/* Small footer on the login, sign up, my bookings and admin pages */
+.site-footer--small { padding: 0 0 1.5rem; }
+.site-footer--small .footer-bottom { margin-top: 0; border-top: 0; }
 
 /* ---------- Toast ---------- */
 .toast {

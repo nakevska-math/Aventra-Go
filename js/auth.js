@@ -236,10 +236,27 @@ function initHeader(area) {
   });
 }
 
+/* ---------- Show / hide password (eye button) ---------- */
+function initPasswordToggles() {
+  document.querySelectorAll(".password-toggle").forEach((button) => {
+    const input = document.getElementById(button.getAttribute("aria-controls"));
+    if (!input) return;
+    button.addEventListener("click", () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      button.dataset.visible = String(show);
+      input.focus();
+    });
+  });
+}
+
 /* ---------- Start ---------- */
 const loginForm = $("#login-form");
 const signupForm = $("#signup-form");
 const authArea = $("#auth-area");
+
+initPasswordToggles();
 
 if (loginForm || signupForm) {
   // Already logged in? The login and sign up pages are not needed.
@@ -253,3 +270,7 @@ if (loginForm || signupForm) {
 }
 
 if (authArea) initHeader(authArea);
+
+// Year in the small footer (login, sign up, my bookings and admin pages)
+const yearEl = $("#year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
