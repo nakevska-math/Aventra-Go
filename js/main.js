@@ -69,26 +69,9 @@ document.addEventListener("DOMContentLoaded", () => {
     revealObserver.observe(el);
   });
 
-  /* ---------- Destination filter ---------- */
-  // Only the chips in "Featured destinations"; the tour chips are handled by js/tours.js
-  const chips = $$("#destinations .chip");
-  const cards = $$(".dest-card");
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      chips.forEach((c) => c.classList.remove("is-active"));
-      chip.classList.add("is-active");
-      const filter = chip.dataset.filter;
-      cards.forEach((card) => {
-        const show = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("is-hidden", !show);
-        if (show) card.classList.add("is-visible");
-      });
-    });
-  });
-
   /* ---------- Hero quick search: fills Travelers in the booking form ---------- */
   // The booking form itself (tours, saving to Supabase) lives in js/booking.js.
-  // The destination and month of the quick search are not used by the booking form.
+  // The destination of the quick search is not used by the booking form.
   const travelersInput = $("#travelers");
   $("#quick-search").addEventListener("submit", (e) => {
     e.preventDefault();

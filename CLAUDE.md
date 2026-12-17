@@ -25,9 +25,10 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - js/my-bookings.js – My bookings page: list, edit and delete own Pending bookings
 - js/admin-bookings.js – Admin bookings page: list all bookings, filter by status and tour, change status and admin comment
 - js/tours.js – tours list on the home page, loaded from Supabase, with a destination filter
+- js/destinations.js – destination card deck on the home page (drag, arrows, dots), loaded from Supabase; clicking a card filters the tours list
 - js/supabaseClient.js – Supabase connection, reads the keys from .env
 - vercel.json – Vercel rule: send unknown paths to /index.html
-- supabase/migrations/ – SQL for tables, triggers and RLS policies, and seed data (run by hand in the Supabase SQL Editor, in number order). 005_lock_booking_price.sql: total_price is calculated only on insert or when travelers or tour_id change
+- supabase/migrations/ – SQL for tables, triggers and RLS policies, and seed data (run by hand in the Supabase SQL Editor, in number order). 005_lock_booking_price.sql: total_price is calculated only on insert or when travelers or tour_id change. 006_destination_cards.sql: adds destinations.image_url (photo of the destination card)
 - spec/ – spec template and feature specs
 - .claude/commands/spec.md – /spec command that creates a feature spec and branch
 - .claude/skills/ – custom skills for repeated tasks

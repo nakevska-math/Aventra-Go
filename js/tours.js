@@ -136,6 +136,19 @@ function selectDestination(id) {
   renderTours();
 }
 
+// js/destinations.js sends this event when a destination card is clicked
+window.addEventListener("aventra:select-destination", (e) => {
+  const id = e.detail?.id;
+  if (destinations.some((d) => d.id === id)) {
+    selectDestination(id);
+  } else if (destinations.length === 0) {
+    // Tours are still loading: put the choice in the address, loadTours() reads it from there
+    const url = new URL(window.location.href);
+    url.searchParams.set("destination", id);
+    history.replaceState(null, "", url);
+  }
+});
+
 /* ---------- Load data from Supabase ---------- */
 async function loadTours() {
   const [toursResult, destResult] = await Promise.all([
