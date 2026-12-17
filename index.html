@@ -175,43 +175,19 @@
     <section class="section section-alt" id="tours">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Ways to travel</p>
-          <h2>Choose your travel style</h2>
+          <p class="eyebrow">Ready to book</p>
+          <h2>Our tours</h2>
+          <p>Upcoming trips with fixed dates and prices. Choose a destination to see only its tours.</p>
         </div>
 
-        <div class="tour-grid">
-          <div class="tour-card reveal">
-            <div class="tour-icon" aria-hidden="true">🧭</div>
-            <h3>Guided group tours</h3>
-            <p>Small groups of up to 14 people with an expert local guide. Everything is arranged for you.</p>
-            <ul>
-              <li>Hotels &amp; transfers included</li>
-              <li>Fixed departure dates</li>
-              <li>Great for solo travelers</li>
-            </ul>
-          </div>
-          <div class="tour-card tour-card--featured reveal">
-            <span class="badge">Most popular</span>
-            <div class="tour-icon" aria-hidden="true">✨</div>
-            <h3>Tailor-made trips</h3>
-            <p>A private itinerary built around you: your dates, your pace, your interests.</p>
-            <ul>
-              <li>Personal travel designer</li>
-              <li>Flexible dates &amp; routes</li>
-              <li>24/7 support while you travel</li>
-            </ul>
-          </div>
-          <div class="tour-card reveal">
-            <div class="tour-icon" aria-hidden="true">🏝️</div>
-            <h3>Weekend getaways</h3>
-            <p>Short breaks of 2–4 nights to nearby cities and coastlines, ready to book.</p>
-            <ul>
-              <li>Flights + hotel packages</li>
-              <li>Hand-picked boutique stays</li>
-              <li>Last-minute deals</li>
-            </ul>
-          </div>
-        </div>
+        <!-- Filled by js/tours.js with "All" + one chip per destination -->
+        <div class="filter-bar" id="tour-filter" role="group" aria-label="Filter tours by destination"></div>
+
+        <p class="tour-count" id="tour-count" aria-live="polite"></p>
+        <div class="tour-status" id="tour-status" role="status">Loading tours…</div>
+
+        <!-- Filled by js/tours.js with one card per tour from the database -->
+        <div class="tour-grid" id="tour-grid"></div>
       </div>
     </section>
 
@@ -434,5 +410,6 @@
 
   <script type="module" src="/js/main.js"></script>
   <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/tours.js"></script>
 </body>
 </html>

@@ -70,7 +70,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ---------- Destination filter ---------- */
-  const chips = $$(".chip");
+  // Only the chips in "Featured destinations"; the tour chips are handled by js/tours.js
+  const chips = $$("#destinations .chip");
   const cards = $$(".dest-card");
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -102,13 +103,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (returnDate.value && returnDate.value < departure.value) returnDate.value = "";
   });
 
-  /* ---------- "Book" buttons on destination cards prefill the form ---------- */
-  $$("[data-book]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      destinationSelect.value = btn.dataset.book;
-      clearError(destinationSelect);
-      setTimeout(() => $("#full-name").focus({ preventScroll: true }), 600);
-    });
+  /* ---------- "Book" buttons on destination and tour cards prefill the form ---------- */
+  // Event delegation: one listener on the page also works for tour cards
+  // that js/tours.js adds later, after the data arrives from Supabase.
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-book]");
+    if (!btn) return;
+    destinationSelect.value = btn.dataset.book;
+    clearError(destinationSelect);
+    setTimeout(() => $("#full-name").focus({ preventScroll: true }), 600);
   });
 
   /* ---------- Hero quick search prefills the form ---------- */
