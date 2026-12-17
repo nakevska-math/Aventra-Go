@@ -2,8 +2,8 @@
    Aventra Go — authentication
    Sign up, log in, log out (Supabase Auth, email + password)
    and the user area in the header.
-   Used on index.html, login.html, signup.html, my-bookings.html
-   and admin-bookings.html.
+   Used on index.html, login.html, signup.html, my-bookings.html,
+   admin-dashboard.html and admin-bookings.html.
    ========================================= */
 
 import { supabase } from "./supabaseClient.js";
@@ -168,17 +168,18 @@ async function getProfile(user) {
 
   return {
     name: (profile && profile.full_name) || user.user_metadata?.full_name || user.email,
-    // Only for showing the "Admin bookings" link. The database (RLS) decides what an admin may do.
+    // Only for showing the "Admin" link. The database (RLS) decides what an admin may do.
     isAdmin: Boolean(profile && profile.role === "admin"),
   };
 }
 
+// One "Admin" link opens the dashboard; the admin pages have their own tabs (Overview, Bookings)
 function addAdminLink(area) {
   const link = document.createElement("a");
-  link.href = "/admin-bookings.html";
-  link.className = "auth-link auth-admin-bookings";
-  link.textContent = "Admin bookings";
-  if (window.location.pathname.startsWith("/admin-bookings")) link.setAttribute("aria-current", "page");
+  link.href = "/admin-dashboard.html";
+  link.className = "auth-link auth-admin";
+  link.textContent = "Admin";
+  if (window.location.pathname.startsWith("/admin-")) link.setAttribute("aria-current", "page");
   $(".auth-my-bookings", area).after(link);
 }
 

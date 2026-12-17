@@ -24,7 +24,11 @@ const messageEl = $("#bookings-message");
 const filtersEl = $("#admin-filters");
 const countEl = $("#admin-count");
 const statusFilter = $("#filter-status");
+const destinationFilter = $("#filter-destination");
 const tourFilter = $("#filter-tour");
+const tabsEl = $("#admin-tabs");
+
+const OTHER_DESTINATION = "other"; // filter value for tours with no destination
 
 const STATUSES = ["Pending", "Confirmed", "Cancelled"];
 const MAX_COMMENT = 500;
@@ -32,7 +36,7 @@ const MAX_COMMENT = 500;
 const BOOKING_COLUMNS =
   "id, user_id, tour_id, travelers, phone, note, total_price, status, admin_comment, created_at, updated_at, " +
   "customer:profiles(full_name), " +
-  "tour:tours(title, start_date, destination:destinations(name, country))";
+  "tour:tours(title, start_date, destination_id, destination:destinations(name, country))";
 
 let bookings = [];
 let managingId = null; // the booking whose Manage form is open
@@ -90,10 +94,16 @@ function showStatus(text, button) {
 /* ---------- Filters ---------- */
 function filteredBookings() {
   const status = statusFilter.value;
+  const destination = destinationFilter.value;
   const tourId = tourFilter.value;
-  return bookings.filter(
-    (b) => (!status || b.status === status) && (!tourId || b.tour_id === tourId)
-  );
+  return bookings.filter((b) => {
+    const destinationId = (b.tour && b.tour.destination_id) || OTHER_DESTINATION;
+    return (
+      (!status || b.status === status) &&
+      (!destination || destinationId === destination) &&
+      (!tourId || b.tour_id === tourId)
+    );
+  });
 }
 
 function clearFiltersButton() {
@@ -101,10 +111,36 @@ function clearFiltersButton() {
   button.type = "button";
   button.addEventListener("click", () => {
     statusFilter.value = "";
+    destinationFilter.value = "";
     tourFilter.value = "";
     render();
   });
   return button;
+}
+
+// Every destination that has at least one tour, sorted by name; "Other" last, only when needed
+function fillDestinationFilter(tours) {
+  const destinations = new Map();
+  let hasOther = false;
+  tours.forEach((tour) => {
+    if (tour.destination_id && tour.destination) destinations.set(tour.destination_id, destinationLabel(tour.destination));
+    else hasOther = true;
+  });
+
+  destinationFilter.replaceChildren(el("option", null, "All destinations"));
+  destinationFilter.firstChild.value = "";
+  [...destinations.entries()]
+    .sort((a, b) => a[1].localeCompare(b[1]))
+    .forEach(([id, label]) => {
+      const option = el("option", null, label);
+      option.value = id;
+      destinationFilter.append(option);
+    });
+  if (hasOther) {
+    const option = el("option", null, "Other");
+    option.value = OTHER_DESTINATION;
+    destinationFilter.append(option);
+  }
 }
 
 function fillTourFilter(tours) {
@@ -294,13 +330,14 @@ async function loadBookings() {
 async function loadTours() {
   const { data, error } = await supabase
     .from("tours")
-    .select("id, title, start_date")
+    .select("id, title, start_date, destination_id, destination:destinations(name, country)")
     .order("start_date", { ascending: true, nullsFirst: false });
 
   if (error) {
-    console.error("Could not load tours for the filter:", error);
-    return; // the list still works, only with "All tours"
+    console.error("Could not load tours for the filters:", error);
+    return; // the list still works, only with "All destinations" and "All tours"
   }
+  fillDestinationFilter(data);
   fillTourFilter(data);
 }
 
@@ -391,9 +428,11 @@ async function start(user) {
     return;
   }
 
+  tabsEl.hidden = false;
   filtersEl.hidden = false;
-  statusFilter.addEventListener("change", () => { managingId = null; hideMessage(); render(); });
-  tourFilter.addEventListener("change", () => { managingId = null; hideMessage(); render(); });
+  [statusFilter, destinationFilter, tourFilter].forEach((select) =>
+    select.addEventListener("change", () => { managingId = null; hideMessage(); render(); })
+  );
 
   await Promise.all([loadTours(), loadBookings()]);
 }

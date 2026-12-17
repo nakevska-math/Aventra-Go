@@ -24,7 +24,7 @@
       </a>
       <div class="page-nav">
         <a href="/" class="auth-back">← Back to home</a>
-        <!-- Filled by js/auth.js: the user's name, "My bookings", "Admin bookings" and "Log out" -->
+        <!-- Filled by js/auth.js: the user's name, "My bookings", "Admin" and "Log out" -->
         <div class="auth-area" id="auth-area" aria-live="polite"></div>
       </div>
     </div>
@@ -34,6 +34,13 @@
     <div class="container bookings-container">
       <p class="eyebrow">Aventra Go team</p>
       <h1 class="auth-title">Admin bookings</h1>
+
+      <!-- Shown only to admins (js/admin-bookings.js) -->
+      <nav class="admin-tabs" id="admin-tabs" aria-label="Admin sections" hidden>
+        <a href="/admin-dashboard.html" class="admin-tab">Overview</a>
+        <a href="/admin-bookings.html" class="admin-tab" aria-current="page">Bookings</a>
+      </nav>
+
       <p class="auth-lead">All bookings from all customers. Set the status and write a comment; the customer sees both on My bookings.</p>
 
       <!-- Shown only to admins (js/admin-bookings.js) -->
@@ -45,6 +52,12 @@
             <option value="Pending">Pending</option>
             <option value="Confirmed">Confirmed</option>
             <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-destination">Destination</label>
+          <select id="filter-destination">
+            <option value="">All destinations</option>
           </select>
         </div>
         <div class="field">
