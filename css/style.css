@@ -600,25 +600,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .site-footer--small { padding: 0 0 1.5rem; }
 .site-footer--small .footer-bottom { margin-top: 0; border-top: 0; }
 
-/* ---------- Toast ---------- */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 2rem;
-  transform: translate(-50%, 150%);
-  background: var(--navy);
-  color: var(--white);
-  padding: 0.9rem 1.5rem;
-  border-radius: 999px;
-  box-shadow: var(--shadow-lg);
-  font-weight: 500;
-  z-index: 100;
-  transition: transform 0.35s ease;
-  max-width: calc(100% - 2rem);
-  text-align: center;
-}
-.toast.is-visible { transform: translate(-50%, 0); }
-
 /* ---------- Reveal on scroll ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }

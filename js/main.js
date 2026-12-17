@@ -6,16 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-  /* ---------- Toast helper ---------- */
-  const toast = $("#toast");
-  let toastTimer;
-  function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add("is-visible");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3200);
-  }
-
   /* ---------- Sticky header ---------- */
   const header = $(".site-header");
   const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
