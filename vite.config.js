@@ -11,6 +11,7 @@ export default defineConfig({
         signup: resolve(import.meta.dirname, "signup.html"),
         myBookings: resolve(import.meta.dirname, "my-bookings.html"),
         adminBookings: resolve(import.meta.dirname, "admin-bookings.html"),
+        adminDashboard: resolve(import.meta.dirname, "admin-dashboard.html"),
       },
     },
   },
