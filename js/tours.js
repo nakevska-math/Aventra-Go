@@ -1,14 +1,15 @@
 /* =========================================
    Aventra Go — tours list on the home page
-   Reads tours and destinations from Supabase and shows them as cards,
-   with a destination filter. Reading is allowed for everyone by the
+   Reads tours and destinations from Supabase and shows them as a stacked
+   card deck (js/cardDeck.js), one tour at a time, with a destination filter. Reading is allowed for everyone by the
    RLS policies "Anyone can read tours" and "Anyone can read destinations".
    ========================================= */
 
 import { supabase } from "./supabaseClient.js";
+import { createCardDeck } from "./cardDeck.js";
+import { destinationImage, setImage } from "./destinationImages.js";
 
 const filterBar = document.getElementById("tour-filter");
-const grid = document.getElementById("tour-grid");
 const countEl = document.getElementById("tour-count");
 const statusEl = document.getElementById("tour-status");
 
@@ -88,18 +89,24 @@ function renderChips() {
   filterBar.replaceChildren(...chips);
 }
 
+// One tour card: the destination photo on top, the details below
 function renderCard(tour) {
-  const card = el("article", "tour-card tour-card--db");
-  const label = destinationLabel(tour.destination);
+  const card = el("article", "tour-deck-card");
 
-  card.append(el("span", "tag", label));
-  card.append(el("h3", null, tour.title));
-  card.append(el("p", "tour-desc", tour.description));
+  const img = el("div", "tour-deck-img");
+  setImage(img, destinationImage(tour.destination));
+  img.append(el("span", "tag", destinationLabel(tour.destination)));
+  card.append(img);
+
+  const body = el("div", "tour-deck-body");
+  card.append(body);
+  body.append(el("h3", null, tour.title));
+  body.append(el("p", "tour-desc", tour.description));
 
   const meta = el("div", "tour-meta");
   meta.append(el("span", null, `📅 ${formatDate(tour.start_date)}`));
   if (tour.days) meta.append(el("span", null, `🕒 ${tour.days} ${tour.days === 1 ? "day" : "days"}`));
-  card.append(meta);
+  body.append(meta);
 
   const foot = el("div", "dest-foot");
   const price = el("span", "price");
@@ -109,7 +116,7 @@ function renderCard(tour) {
   // js/booking.js selects this tour in the booking form
   book.dataset.tourId = tour.id;
   foot.append(price, book);
-  card.append(foot);
+  body.append(foot);
 
   return card;
 }
@@ -119,7 +126,7 @@ function renderTours() {
     ? tours
     : tours.filter((t) => t.destination_id === selected); // tours with no destination only show under "All"
 
-  grid.replaceChildren(...shown.map(renderCard));
+  cardDeck.setItems(shown, renderCard);
   countEl.textContent = `${shown.length} ${shown.length === 1 ? "tour" : "tours"}`;
 
   if (shown.length === 0) {
@@ -149,12 +156,26 @@ window.addEventListener("aventra:select-destination", (e) => {
   }
 });
 
+/* ---------- Card deck ---------- */
+const cardDeck = createCardDeck({
+  deck: document.getElementById("tour-deck"),
+  controls: document.getElementById("tour-controls"),
+  prev: document.getElementById("tour-prev"),
+  next: document.getElementById("tour-next"),
+  dotsWrap: document.getElementById("tour-dots"),
+  liveEl: document.getElementById("tour-live"),
+  label: (tour) => tour.title,
+  // A tap or Enter on the front card does the same as its "Book →" link:
+  // js/booking.js selects the tour in the booking form and the page scrolls to it
+  onActivate: (tour, card) => card.querySelector("[data-tour-id]").click(),
+});
+
 /* ---------- Load data from Supabase ---------- */
 async function loadTours() {
   const [toursResult, destResult] = await Promise.all([
     supabase
       .from("tours")
-      .select("id, title, description, destination_id, price, start_date, days, destination:destinations(id, name, country)")
+      .select("id, title, description, destination_id, price, start_date, days, destination:destinations(*)") // "*": also image_url, if migration 006 has been run
       .order("start_date", { ascending: true, nullsFirst: false }), // soonest first, no date last
     supabase
       .from("destinations")
