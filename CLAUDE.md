@@ -13,7 +13,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 
 ## Folder structure
 - index.html – main page; the header shows only "Log in" and "Sign up" (or the user area) and a hamburger menu (☰, on every screen size) with Destinations, Why us, Reviews and "Book a trip"; no quick search in the hero; no separate Tours section (the tours are on the back of the destination cards)
-- Hero (top of index.html): a curved image carousel behind the text (.hero-reel, filled by js/hero-reel.js: one row of photos that moves right to left round the inside of a cylinder, flat in the centre, ends bend toward the viewer and fade out; a navy layer on top; paused with prefers-reduced-motion)
+- Hero (top of index.html): a curved image carousel behind the text (.hero-reel, filled by js/hero-reel.js: one row of photos that moves right to left round the inside of a cylinder, flat in the centre, ends bend toward the viewer and fade out; a pink (--blush #FFD6DC) layer on top with navy text; paused with prefers-reduced-motion)
 - image/ – photos for the hero carousel (im01.jpeg … im06.jpg); imported in js/hero-reel.js, so Vite copies them into the build
 - login.html – log in page (email and password, eye button to show or hide the password)
 - signup.html – sign up page (full name, email, password, eye button to show or hide the password)
@@ -23,7 +23,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - admin-bookings.html – admin only, tab "Bookings": all bookings, filters (status, destination, tour), change status and comment (logged out -> login.html, customer -> "no access" message)
 - Admin area: the header shows one "Admin" link (admins only) that opens admin-dashboard.html; on the admin pages the header shows only the name, "Admin" and "Log out"; both admin pages have the tabs "Overview" and "Bookings"
 - vite.config.js – tells Vite to build every HTML page (add new pages here)
-- css/style.css – styles (keep the Aventra Go fonts and logo; colors are CSS variables in :root, palette https://colorhunt.co/palette/6aece126ccc2fff57effb76c: --aqua #6AECE1, --teal #26CCC2, --sun #FFF57E, --coral #FFB76C, plus --navy; use --teal-dark / --coral-text for text on light backgrounds and navy text on teal/orange buttons, because the palette colors are too light for white text)
+- css/style.css – styles (keep the Aventra Go fonts and logo; colors are CSS variables in :root, palette https://colorhunt.co/palette/6aece126ccc2fff57effb76c: --aqua #6AECE1, --teal #26CCC2, --sun #FFF57E, --coral #FFB76C, plus --navy; use --teal-dark / --coral-text for text on light backgrounds and navy text on teal/orange buttons, because the palette colors are too light for white text; hero and header use a second light palette: --blush #FFD6DC hero background, --mint #CCFBFA header/navbar and stats cards, --ice #B1E5E6 nav link hover and stats border, --rose #F7ADAD eyebrow pill and tagline line, --salmon #F29191 H1 highlight and nav underline; these colors are light, so text on them stays navy)
 - js/main.js – home page behaviour (hamburger menu open/close, sticky header, reviews slider)
 - js/hero-reel.js – hero carousel: builds the photo tiles, each cut into 16 thin strips turned round a cylinder so the photo curves; a ResizeObserver sizes the loop; a tile takes the next photo each time it wraps off-screen
 - js/auth.js – sign up, log in, log out, the user name, "My bookings" link and (admins only) one "Admin" link in the header, the show/hide password button and the year in the small footer
