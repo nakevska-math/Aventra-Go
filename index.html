@@ -103,7 +103,7 @@
               <p>Whitewashed villages, volcanic beaches and sunsets over the caldera.</p>
               <div class="dest-foot">
                 <span class="price">from <strong>€1,190</strong> / 7 nights</span>
-                <a href="#book" class="link-btn" data-book="Santorini, Greece">Book →</a>
+                <a href="#book" class="link-btn">Book →</a>
               </div>
             </div>
           </article>
@@ -115,7 +115,7 @@
               <p>Temples, tea houses and lantern-lit streets in Japan's old capital.</p>
               <div class="dest-foot">
                 <span class="price">from <strong>€2,450</strong> / 9 nights</span>
-                <a href="#book" class="link-btn" data-book="Kyoto, Japan">Book →</a>
+                <a href="#book" class="link-btn">Book →</a>
               </div>
             </div>
           </article>
@@ -127,7 +127,7 @@
               <p>Rice terraces, surf breaks and slow mornings in a jungle villa.</p>
               <div class="dest-foot">
                 <span class="price">from <strong>€1,680</strong> / 10 nights</span>
-                <a href="#book" class="link-btn" data-book="Bali, Indonesia">Book →</a>
+                <a href="#book" class="link-btn">Book →</a>
               </div>
             </div>
           </article>
@@ -139,7 +139,7 @@
               <p>Scenic rail journeys, alpine lakes and hut-to-hut hiking.</p>
               <div class="dest-foot">
                 <span class="price">from <strong>€1,950</strong> / 6 nights</span>
-                <a href="#book" class="link-btn" data-book="Swiss Alps, Switzerland">Book →</a>
+                <a href="#book" class="link-btn">Book →</a>
               </div>
             </div>
           </article>
@@ -151,7 +151,7 @@
               <p>Busy souks, quiet riads and a night under the stars in the Sahara.</p>
               <div class="dest-foot">
                 <span class="price">from <strong>€890</strong> / 5 nights</span>
-                <a href="#book" class="link-btn" data-book="Marrakech, Morocco">Book →</a>
+                <a href="#book" class="link-btn">Book →</a>
               </div>
             </div>
           </article>
@@ -163,7 +163,7 @@
               <p>Glaciers, granite peaks and wide open trails at the end of the world.</p>
               <div class="dest-foot">
                 <span class="price">from <strong>€3,200</strong> / 12 nights</span>
-                <a href="#book" class="link-btn" data-book="Patagonia, Argentina">Book →</a>
+                <a href="#book" class="link-btn">Book →</a>
               </div>
             </div>
           </article>
@@ -269,104 +269,63 @@
         </div>
 
         <form class="booking-form" id="booking-form" novalidate>
-          <div class="form-row">
-            <div class="field">
-              <label for="full-name">Full name *</label>
-              <input type="text" id="full-name" name="fullName" placeholder="Jane Doe" required />
-              <small class="error"></small>
-            </div>
-            <div class="field">
-              <label for="email">Email *</label>
-              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
-              <small class="error"></small>
-            </div>
+          <!-- Shown by js/booking.js when nobody is logged in -->
+          <div class="booking-login" id="booking-login" hidden>
+            <p>Please log in to book a trip.</p>
+            <a href="/login.html" class="btn btn-small">Log in</a>
+            <a href="/signup.html" class="btn btn-small btn-ghost">Sign up</a>
           </div>
 
-          <div class="form-row">
+          <!-- disabled until js/booking.js knows the user is logged in and the tours are loaded -->
+          <fieldset class="booking-fields" id="booking-fields" disabled>
             <div class="field">
-              <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone" placeholder="+389 70 000 000" />
-              <small class="error"></small>
-            </div>
-            <div class="field">
-              <label for="destination">Destination *</label>
-              <select id="destination" name="destination" required>
-                <option value="">Select a destination</option>
-                <option>Santorini, Greece</option>
-                <option>Kyoto, Japan</option>
-                <option>Bali, Indonesia</option>
-                <option>Swiss Alps, Switzerland</option>
-                <option>Marrakech, Morocco</option>
-                <option>Patagonia, Argentina</option>
-                <option>Other / Not sure yet</option>
+              <label for="tour">Tour *</label>
+              <select id="tour" name="tour" required>
+                <option value="">Loading tours…</option>
               </select>
               <small class="error"></small>
             </div>
-          </div>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="departure">Departure date *</label>
-              <input type="date" id="departure" name="departure" required />
-              <small class="error"></small>
+            <div class="form-row">
+              <div class="field">
+                <label for="travelers">Travelers *</label>
+                <input type="number" id="travelers" name="travelers" min="1" max="20" step="1" value="1" required />
+                <small class="error"></small>
+              </div>
+              <div class="field">
+                <label for="phone">Phone *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+389 70 000 000" autocomplete="off" required />
+                <small class="error"></small>
+              </div>
             </div>
-            <div class="field">
-              <label for="return">Return date *</label>
-              <input type="date" id="return" name="return" required />
-              <small class="error"></small>
-            </div>
-          </div>
 
-          <div class="form-row form-row--3">
             <div class="field">
-              <label for="adults">Adults *</label>
-              <input type="number" id="adults" name="adults" min="1" max="20" value="2" required />
+              <label for="note">Note</label>
+              <textarea id="note" name="note" rows="4" placeholder="Special occasions, dietary needs, room wishes..."></textarea>
               <small class="error"></small>
             </div>
-            <div class="field">
-              <label for="children">Children</label>
-              <input type="number" id="children" name="children" min="0" max="20" value="0" />
-              <small class="error"></small>
-            </div>
-            <div class="field">
-              <label for="budget">Budget per person</label>
-              <select id="budget" name="budget">
-                <option>Under €1,000</option>
-                <option selected>€1,000 – €2,000</option>
-                <option>€2,000 – €3,500</option>
-                <option>€3,500+</option>
-              </select>
-            </div>
-          </div>
 
-          <fieldset class="field">
-            <legend>Travel style</legend>
-            <div class="radio-group">
-              <label class="radio-pill"><input type="radio" name="style" value="tailor-made" checked /> <span>Tailor-made</span></label>
-              <label class="radio-pill"><input type="radio" name="style" value="group" /> <span>Group tour</span></label>
-              <label class="radio-pill"><input type="radio" name="style" value="getaway" /> <span>Getaway</span></label>
-            </div>
+            <p class="price-summary" id="price-summary" aria-live="polite" hidden></p>
+
+            <label class="checkbox">
+              <input type="checkbox" id="terms" name="terms" required />
+              <span>I agree to be contacted by Aventra Go about this booking. *</span>
+            </label>
+            <small class="error" id="terms-error"></small>
+
+            <p class="auth-message auth-message--error" id="booking-message" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-block" id="booking-submit">Send booking</button>
+            <p class="form-note">Fields marked * are required. No payment is needed now.</p>
           </fieldset>
-
-          <div class="field">
-            <label for="message">Anything else we should know?</label>
-            <textarea id="message" name="message" rows="4" placeholder="Special occasions, dietary needs, must-see places..."></textarea>
-          </div>
-
-          <label class="checkbox">
-            <input type="checkbox" id="terms" name="terms" required />
-            <span>I agree to be contacted by Aventra Go about this request. *</span>
-          </label>
-          <small class="error" id="terms-error"></small>
-
-          <button type="submit" class="btn btn-block">Send booking request</button>
-          <p class="form-note">Fields marked * are required.</p>
 
           <div class="form-success" id="form-success" role="status" hidden>
             <h3>Thank you! 🎉</h3>
             <p id="success-text"></p>
-            <p class="muted">Note: the booking form is a demo and doesn't send any data yet.</p>
-            <button type="button" class="btn btn-ghost" id="form-reset">Make another request</button>
+            <div class="form-success-actions">
+              <a href="/my-bookings.html" class="btn">See my bookings</a>
+              <button type="button" class="btn btn-ghost" id="form-reset">Make another booking</button>
+            </div>
           </div>
         </form>
       </div>
@@ -411,5 +370,6 @@
   <script type="module" src="/js/main.js"></script>
   <script type="module" src="/js/auth.js"></script>
   <script type="module" src="/js/tours.js"></script>
+  <script type="module" src="/js/booking.js"></script>
 </body>
 </html>

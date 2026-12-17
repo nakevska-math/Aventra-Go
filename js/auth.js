@@ -178,8 +178,13 @@ function renderLoggedOut(area) {
 async function renderLoggedIn(area, user) {
   area.innerHTML = `
     <span class="auth-user"><span class="auth-user-hello">Hi,</span> <strong class="auth-user-name"></strong></span>
+    <a href="/my-bookings.html" class="auth-link auth-my-bookings">My bookings</a>
     <button type="button" class="btn btn-small btn-ghost auth-logout">Log out</button>
   `;
+  // Mark the link when we are already on the My bookings page
+  if (window.location.pathname.startsWith("/my-bookings")) {
+    $(".auth-my-bookings", area).setAttribute("aria-current", "page");
+  }
   const nameEl = $(".auth-user-name", area);
   nameEl.textContent = user.user_metadata?.full_name || user.email; // quick first value
   nameEl.textContent = await getDisplayName(user); // value from profiles

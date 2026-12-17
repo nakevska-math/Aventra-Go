@@ -106,8 +106,8 @@ function renderCard(tour) {
   price.append(el("strong", null, priceFormat.format(tour.price)), " per person");
   const book = el("a", "link-btn", "Book →");
   book.href = "#book";
-  // js/main.js fills the booking form with this value
-  book.dataset.book = tour.destination ? label : "Other / Not sure yet";
+  // js/booking.js selects this tour in the booking form
+  book.dataset.tourId = tour.id;
   foot.append(price, book);
   card.append(foot);
 

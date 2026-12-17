@@ -15,10 +15,13 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.gi
 - index.html – main page
 - login.html – log in page (email and password)
 - signup.html – sign up page (full name, email, password)
+- my-bookings.html – the logged-in user's own bookings (logged out -> login.html)
 - vite.config.js – tells Vite to build every HTML page (add new pages here)
 - css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
 - js/main.js – home page behaviour
-- js/auth.js – sign up, log in, log out and the user name in the header
+- js/auth.js – sign up, log in, log out, the user name and "My bookings" link in the header
+- js/booking.js – booking form on the home page, saves a new booking to Supabase
+- js/my-bookings.js – My bookings page: list, edit and delete own Pending bookings
 - js/tours.js – tours list on the home page, loaded from Supabase, with a destination filter
 - js/supabaseClient.js – Supabase connection, reads the keys from .env
 - vercel.json – Vercel rule: send unknown paths to /index.html
