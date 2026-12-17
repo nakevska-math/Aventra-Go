@@ -13,8 +13,8 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 
 ## Folder structure
 - index.html – main page; the header shows only "Log in" and "Sign up" (or the user area) and a hamburger menu (☰, on every screen size) with Destinations, Why us, Reviews and "Book a trip"; no quick search in the hero; no separate Tours section (the tours are on the back of the destination cards)
-- Hero (top of index.html): a tilted image carousel behind the text (.hero-reel, CSS only: 3 rows of photos that slide slowly, a navy layer on top, stops with prefers-reduced-motion)
-- image/ – photos for the hero carousel (im01.jpeg … im06.jpg); Vite copies them into the build
+- Hero (top of index.html): a curved image carousel behind the text (.hero-reel, filled by js/hero-reel.js: one row of photos that moves right to left round the inside of a cylinder, flat in the centre, ends bend toward the viewer and fade out; a navy layer on top; paused with prefers-reduced-motion)
+- image/ – photos for the hero carousel (im01.jpeg … im06.jpg); imported in js/hero-reel.js, so Vite copies them into the build
 - login.html – log in page (email and password, eye button to show or hide the password)
 - signup.html – sign up page (full name, email, password, eye button to show or hide the password)
 - Footer: every page has a link to the GitHub repository https://github.com/nakevska-math/Aventra-Go (index.html in its big footer, the other pages in a small footer)
@@ -25,6 +25,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - vite.config.js – tells Vite to build every HTML page (add new pages here)
 - css/style.css – styles (keep the Aventra Go fonts and logo; colors are CSS variables in :root, palette https://colorhunt.co/palette/6aece126ccc2fff57effb76c: --aqua #6AECE1, --teal #26CCC2, --sun #FFF57E, --coral #FFB76C, plus --navy; use --teal-dark / --coral-text for text on light backgrounds and navy text on teal/orange buttons, because the palette colors are too light for white text)
 - js/main.js – home page behaviour (hamburger menu open/close, sticky header, reviews slider)
+- js/hero-reel.js – hero carousel: builds the photo tiles, each cut into 16 thin strips turned round a cylinder so the photo curves; a ResizeObserver sizes the loop; a tile takes the next photo each time it wraps off-screen
 - js/auth.js – sign up, log in, log out, the user name, "My bookings" link and (admins only) one "Admin" link in the header, the show/hide password button and the year in the small footer
 - js/booking.js – booking form on the home page, saves a new booking to Supabase; any button with data-tour-id (the "Book" buttons on the flip cards) selects that tour in the form
 - js/my-bookings.js – My bookings page: list, edit and delete own Pending bookings

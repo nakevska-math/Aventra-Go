@@ -205,45 +205,39 @@ p  { margin: 0 0 1em; }
   color: var(--white);
   overflow: hidden;
 }
-/* Tilted image carousel behind the hero text (photos from /image) */
+/* Curved image carousel behind the hero text (built by js/hero-reel.js) */
 .hero-reel {
   position: absolute;
   inset: 0;
   background: var(--navy);
-  perspective: 1100px;
   overflow: hidden;
 }
-/* The grid is tilted in 3D: rows curve in from one edge and fade at the other */
-.reel-grid {
+/* The 3D stage: perspective and the fade at both ends are set in JS */
+.reel-stage {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 160%;
-  display: grid;
-  gap: 1.1rem;
-  transform: translate(-50%, -50%) rotateX(22deg) rotateY(-18deg) rotateZ(-6deg);
+  inset: 0;
+  pointer-events: none;
+}
+/* One tile = one photo, moving round the cylinder */
+.reel-tile {
+  position: absolute;
   transform-style: preserve-3d;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
 }
-.reel-row { overflow: hidden; }
-.reel-track {
-  display: flex;
-  gap: 1.1rem;
-  width: max-content;
-  animation: reelSlide 60s linear infinite;
+/* Each tile is cut into thin strips, each turned a little, so the photo curves */
+.reel-slice {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
 }
-.reel-reverse .reel-track { animation-direction: reverse; animation-duration: 75s; }
-.reel-track img {
-  flex: none;
-  width: clamp(200px, 22vw, 320px);
-  aspect-ratio: 3 / 2;
+.reel-slice:first-child { border-radius: 14px 0 0 14px; }
+.reel-slice:last-child { border-radius: 0 14px 14px 0; }
+.reel-slice img {
+  position: absolute;
+  top: 0;
+  max-width: none;
   object-fit: cover;
-  border-radius: 14px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
-/* Each row holds the photos twice; moving it by half loops without a jump */
-@keyframes reelSlide { to { transform: translateX(calc(-50% - 0.55rem)); } }
 
 /* Dark navy layer on top, so the white hero text stays readable */
 .hero-reel::after {
@@ -254,7 +248,8 @@ p  { margin: 0 0 1em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reel-track { animation: none; }
+  /* Paused, not removed: the row stays on screen as a still picture */
+  .reel-tile { animation-play-state: paused !important; }
 }
 
 .hero-content { position: relative; max-width: 1180px; }
