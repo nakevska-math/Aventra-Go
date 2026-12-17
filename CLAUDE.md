@@ -21,7 +21,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - admin-bookings.html – admin only, tab "Bookings": all bookings, filters (status, destination, tour), change status and comment (logged out -> login.html, customer -> "no access" message)
 - Admin area: the header shows one "Admin" link (admins only) that opens admin-dashboard.html; on the admin pages the header shows only the name, "Admin" and "Log out"; both admin pages have the tabs "Overview" and "Bookings"
 - vite.config.js – tells Vite to build every HTML page (add new pages here)
-- css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
+- css/style.css – styles (keep the Aventra Go fonts and logo; colors are CSS variables in :root, palette https://colorhunt.co/palette/6aece126ccc2fff57effb76c: --aqua #6AECE1, --teal #26CCC2, --sun #FFF57E, --coral #FFB76C, plus --navy; use --teal-dark / --coral-text for text on light backgrounds and navy text on teal/orange buttons, because the palette colors are too light for white text)
 - js/main.js – home page behaviour (hamburger menu open/close, sticky header, reviews slider)
 - js/auth.js – sign up, log in, log out, the user name, "My bookings" link and (admins only) one "Admin" link in the header, the show/hide password button and the year in the small footer
 - js/booking.js – booking form on the home page, saves a new booking to Supabase; any button with data-tour-id (the "Book" buttons on the flip cards) selects that tour in the form
@@ -60,5 +60,5 @@ destinations, profiles, tours, bookings. Do not rename them.
 - Each feature gets its own branch: feature/<name>. Merge into main through a pull request on GitHub.
 - The main branch must always work.
 - Commit often, with messages that say what changed.
-- Keep the existing Aventra Go design.
+- Keep the existing Aventra Go design and the color palette above.
 - Update this file when the project changes.
