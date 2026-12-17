@@ -2,7 +2,8 @@
    Aventra Go — authentication
    Sign up, log in, log out (Supabase Auth, email + password)
    and the user area in the header.
-   Used on index.html, login.html and signup.html.
+   Used on index.html, login.html, signup.html, my-bookings.html
+   and admin-bookings.html.
    ========================================= */
 
 import { supabase } from "./supabaseClient.js";
@@ -157,15 +158,28 @@ function initLogIn(form) {
 }
 
 /* ---------- Header: user name + Log out ---------- */
-async function getDisplayName(user) {
+async function getProfile(user) {
   // RLS lets a user read only their own profile row.
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name")
+    .select("full_name, role")
     .eq("id", user.id)
     .maybeSingle();
 
-  return (profile && profile.full_name) || user.user_metadata?.full_name || user.email;
+  return {
+    name: (profile && profile.full_name) || user.user_metadata?.full_name || user.email,
+    // Only for showing the "Admin bookings" link. The database (RLS) decides what an admin may do.
+    isAdmin: Boolean(profile && profile.role === "admin"),
+  };
+}
+
+function addAdminLink(area) {
+  const link = document.createElement("a");
+  link.href = "/admin-bookings.html";
+  link.className = "auth-link auth-admin-bookings";
+  link.textContent = "Admin bookings";
+  if (window.location.pathname.startsWith("/admin-bookings")) link.setAttribute("aria-current", "page");
+  $(".auth-my-bookings", area).after(link);
 }
 
 function renderLoggedOut(area) {
@@ -187,7 +201,10 @@ async function renderLoggedIn(area, user) {
   }
   const nameEl = $(".auth-user-name", area);
   nameEl.textContent = user.user_metadata?.full_name || user.email; // quick first value
-  nameEl.textContent = await getDisplayName(user); // value from profiles
+  const profile = await getProfile(user); // values from profiles
+  if (!area.contains(nameEl)) return; // the header was redrawn meanwhile (e.g. logged out)
+  nameEl.textContent = profile.name;
+  if (profile.isAdmin) addAdminLink(area);
 
   $(".auth-logout", area).addEventListener("click", async (e) => {
     e.currentTarget.disabled = true;
