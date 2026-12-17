@@ -671,6 +671,18 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .auth-message--error { background: #fdecea; color: var(--error); }
 .auth-message--success { background: #e6f3f4; color: var(--teal-dark); }
 
+.demo-box {
+  margin-bottom: 1.5rem;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-sm);
+  background: #e6f3f4;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+.demo-box p { margin: 0.15rem 0; }
+.demo-box-title { font-weight: 600; color: var(--teal-dark); }
+
 .auth-switch { margin: 1.5rem 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
 .auth-switch a { color: var(--teal); font-weight: 600; }
 
