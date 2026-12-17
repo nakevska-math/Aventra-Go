@@ -61,10 +61,6 @@
             </select>
           </label>
           <label>
-            <span>When?</span>
-            <input type="month" id="qs-month" />
-          </label>
-          <label>
             <span>Travelers</span>
             <input type="number" id="qs-travelers" min="1" max="20" value="2" />
           </label>
@@ -88,85 +84,16 @@
           <p>Places our travelers keep coming back to. Each trip can be adjusted to your dates, budget and pace.</p>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter destinations">
-          <button class="chip is-active" data-filter="all">All</button>
-          <button class="chip" data-filter="beach">Beach</button>
-          <button class="chip" data-filter="city">City &amp; culture</button>
-          <button class="chip" data-filter="adventure">Adventure</button>
-        </div>
-
-        <div class="card-grid" id="destination-grid">
-          <article class="dest-card reveal" data-category="beach">
-            <div class="dest-img" style="--img:url('https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=70')"></div>
-            <div class="dest-body">
-              <div class="dest-top"><h3>Santorini</h3><span class="tag">Greece</span></div>
-              <p>Whitewashed villages, volcanic beaches and sunsets over the caldera.</p>
-              <div class="dest-foot">
-                <span class="price">from <strong>€1,190</strong> / 7 nights</span>
-                <a href="#book" class="link-btn">Book →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="dest-card reveal" data-category="city">
-            <div class="dest-img" style="--img:url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=70')"></div>
-            <div class="dest-body">
-              <div class="dest-top"><h3>Kyoto</h3><span class="tag">Japan</span></div>
-              <p>Temples, tea houses and lantern-lit streets in Japan's old capital.</p>
-              <div class="dest-foot">
-                <span class="price">from <strong>€2,450</strong> / 9 nights</span>
-                <a href="#book" class="link-btn">Book →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="dest-card reveal" data-category="beach">
-            <div class="dest-img" style="--img:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=70')"></div>
-            <div class="dest-body">
-              <div class="dest-top"><h3>Bali</h3><span class="tag">Indonesia</span></div>
-              <p>Rice terraces, surf breaks and slow mornings in a jungle villa.</p>
-              <div class="dest-foot">
-                <span class="price">from <strong>€1,680</strong> / 10 nights</span>
-                <a href="#book" class="link-btn">Book →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="dest-card reveal" data-category="adventure">
-            <div class="dest-img" style="--img:url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=70')"></div>
-            <div class="dest-body">
-              <div class="dest-top"><h3>Swiss Alps</h3><span class="tag">Switzerland</span></div>
-              <p>Scenic rail journeys, alpine lakes and hut-to-hut hiking.</p>
-              <div class="dest-foot">
-                <span class="price">from <strong>€1,950</strong> / 6 nights</span>
-                <a href="#book" class="link-btn">Book →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="dest-card reveal" data-category="city">
-            <div class="dest-img" style="--img:url('https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=800&q=70')"></div>
-            <div class="dest-body">
-              <div class="dest-top"><h3>Marrakech</h3><span class="tag">Morocco</span></div>
-              <p>Busy souks, quiet riads and a night under the stars in the Sahara.</p>
-              <div class="dest-foot">
-                <span class="price">from <strong>€890</strong> / 5 nights</span>
-                <a href="#book" class="link-btn">Book →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="dest-card reveal" data-category="adventure">
-            <div class="dest-img" style="--img:url('https://images.unsplash.com/photo-1478827387698-1527781a4887?auto=format&fit=crop&w=800&q=70')"></div>
-            <div class="dest-body">
-              <div class="dest-top"><h3>Patagonia</h3><span class="tag">Argentina</span></div>
-              <p>Glaciers, granite peaks and wide open trails at the end of the world.</p>
-              <div class="dest-foot">
-                <span class="price">from <strong>€3,200</strong> / 12 nights</span>
-                <a href="#book" class="link-btn">Book →</a>
-              </div>
-            </div>
-          </article>
+        <!-- Filled by js/destinations.js with one card per destination from the database -->
+        <div class="dest-deck-wrap">
+          <div class="dest-deck" id="dest-deck" hidden tabindex="0" role="region" aria-roledescription="card deck" aria-label="Destinations. Use the left and right arrow keys to browse, Enter to see tours."></div>
+          <div class="tour-status" id="dest-status" role="status">Loading destinations…</div>
+          <p class="visually-hidden" id="dest-live" aria-live="polite"></p>
+          <div class="review-controls" id="dest-controls" hidden>
+            <button class="round-btn" id="dest-prev" type="button" aria-label="Previous destination">←</button>
+            <div class="dots" id="dest-dots"></div>
+            <button class="round-btn" id="dest-next" type="button" aria-label="Next destination">→</button>
+          </div>
         </div>
       </div>
     </section>
@@ -370,6 +297,7 @@
   <script type="module" src="/js/main.js"></script>
   <script type="module" src="/js/auth.js"></script>
   <script type="module" src="/js/tours.js"></script>
+  <script type="module" src="/js/destinations.js"></script>
   <script type="module" src="/js/booking.js"></script>
 </body>
 </html>
