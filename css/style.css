@@ -481,6 +481,33 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .form-success h3 { font-size: 2rem; }
 .form-success p { max-width: 40ch; }
 .muted { color: var(--muted); font-size: 0.88rem; }
+
+/* Booking form connected to Supabase (js/booking.js) */
+.booking-fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 1.1rem; }
+.booking-fields:disabled { opacity: 0.55; }
+.booking-form .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
+.booking-login {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+  background: var(--sand);
+  border-left: 4px solid var(--coral);
+  border-radius: var(--radius-sm);
+}
+.booking-login[hidden] { display: none; }
+.booking-login p { flex-basis: 100%; margin: 0; font-weight: 600; color: var(--navy); }
+.price-summary {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: var(--sand);
+  border-radius: var(--radius-sm);
+  color: var(--navy);
+  font-weight: 600;
+}
+.form-success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
 @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
 
 /* ---------- Footer ---------- */
