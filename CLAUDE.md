@@ -13,8 +13,9 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 
 ## Folder structure
 - index.html – main page
-- login.html – log in page (email and password)
-- signup.html – sign up page (full name, email, password)
+- login.html – log in page (email and password, eye button to show or hide the password)
+- signup.html – sign up page (full name, email, password, eye button to show or hide the password)
+- Footer: every page has a link to the GitHub repository https://github.com/nakevska-math/Aventra-Go (index.html in its big footer, the other pages in a small footer)
 - my-bookings.html – the logged-in user's own bookings (logged out -> login.html)
 - admin-dashboard.html – admin only, tab "Overview": 4 number cards with an icon (revenue from Confirmed, active bookings, travelers, tours), a CSS conic-gradient donut chart with legend for bookings per status, CSS bars for travelers per destination and most booked tours, and a "Latest 5 bookings" table (logged out -> login.html, customer -> "no access" message)
 - admin-bookings.html – admin only, tab "Bookings": all bookings, filters (status, destination, tour), change status and comment (logged out -> login.html, customer -> "no access" message)
@@ -22,7 +23,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - vite.config.js – tells Vite to build every HTML page (add new pages here)
 - css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
 - js/main.js – home page behaviour
-- js/auth.js – sign up, log in, log out, the user name, "My bookings" link and (admins only) one "Admin" link in the header
+- js/auth.js – sign up, log in, log out, the user name, "My bookings" link and (admins only) one "Admin" link in the header, the show/hide password button and the year in the small footer
 - js/booking.js – booking form on the home page, saves a new booking to Supabase
 - js/my-bookings.js – My bookings page: list, edit and delete own Pending bookings
 - js/admin-dashboard.js – Admin dashboard (Overview): reads bookings and tours with RLS and calculates the numbers in the browser (no views or migrations)
@@ -31,7 +32,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - js/destinations.js – destination card deck on the home page (drag, arrows, dots), loaded from Supabase; clicking a card filters the tours list
 - js/supabaseClient.js – Supabase connection, reads the keys from .env
 - vercel.json – Vercel rule: send unknown paths to /index.html
-- supabase/migrations/ – SQL for tables, triggers and RLS policies, and seed data (run by hand in the Supabase SQL Editor, in number order). 005_lock_booking_price.sql: total_price is calculated only on insert or when travelers or tour_id change. 006_destination_cards.sql: adds destinations.image_url (photo of the destination card)
+- supabase/migrations/ – SQL for tables, triggers and RLS policies, and seed data (run by hand in the Supabase SQL Editor, in number order). 005_lock_booking_price.sql: total_price is calculated only on insert or when travelers or tour_id change. 006_destination_cards.sql: adds destinations.image_url (photo of the destination card). 007_sample_bookings.sql: 12 demo bookings (note starts with "[demo N]") for the existing customer profiles; sign up demo customers first
 - spec/ – spec template and feature specs
 - .claude/commands/spec.md – /spec command that creates a feature spec and branch
 - .claude/skills/ – custom skills for repeated tasks
