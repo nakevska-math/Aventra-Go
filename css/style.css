@@ -574,6 +574,10 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 }
 .footer-bottom p { margin: 0; }
 .footer-bottom a { margin: 0; }
+.footer-links { display: flex; gap: 1.5rem; }
+/* Small footer on the login, sign up, my bookings and admin pages */
+.site-footer--small { padding: 0 0 1.5rem; }
+.site-footer--small .footer-bottom { margin-top: 0; border-top: 0; }
 
 /* ---------- Toast ---------- */
 .toast {

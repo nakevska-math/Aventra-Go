@@ -253,3 +253,7 @@ if (loginForm || signupForm) {
 }
 
 if (authArea) initHeader(authArea);
+
+// Year in the small footer (login, sign up, my bookings and admin pages)
+const yearEl = $("#year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
