@@ -754,7 +754,33 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .booking-edit { display: grid; gap: 1rem; margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .booking-edit .booking-card-actions { margin-top: 0; }
 
+/* =========================================
+   Admin bookings page (admin-bookings.html)
+   Uses the My bookings cards above; only the extras are here.
+   ========================================= */
+.admin-filters {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.admin-filters[hidden] { display: none; }
+.admin-count { margin: 0 0 1.25rem; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.admin-count[hidden] { display: none; }
+
+.customer-note {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--coral-dark);
+  border-radius: var(--radius-sm);
+}
+.customer-note h3 { font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--coral-dark); margin: 0 0 0.3rem; }
+.customer-note p { margin: 0; overflow-wrap: anywhere; }
+
 @media (max-width: 600px) {
+  .admin-filters { grid-template-columns: 1fr; }
   .page-nav .auth-back,
   .page-nav .auth-user { display: none; }
   .booking-card { padding: 1.3rem 1.2rem; }
