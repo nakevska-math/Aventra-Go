@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin bookings — Aventra Go</title>
+  <meta name="description" content="Review and manage all Aventra Go bookings." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+
+  <!-- ===== Header ===== -->
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Aventra Go home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L16 8 L23 21 Z" fill="currentColor"/></svg>
+        </span>
+        Aventra<span>Go</span>
+      </a>
+      <div class="page-nav">
+        <a href="/" class="auth-back">← Back to home</a>
+        <!-- Filled by js/auth.js: the user's name, "My bookings", "Admin bookings" and "Log out" -->
+        <div class="auth-area" id="auth-area" aria-live="polite"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="bookings-main">
+    <div class="container bookings-container">
+      <p class="eyebrow">Aventra Go team</p>
+      <h1 class="auth-title">Admin bookings</h1>
+      <p class="auth-lead">All bookings from all customers. Set the status and write a comment; the customer sees both on My bookings.</p>
+
+      <!-- Shown only to admins (js/admin-bookings.js) -->
+      <div class="admin-filters" id="admin-filters" hidden>
+        <div class="field">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-tour">Tour</label>
+          <select id="filter-tour">
+            <option value="">All tours</option>
+          </select>
+        </div>
+      </div>
+      <p class="admin-count" id="admin-count" hidden></p>
+
+      <p class="auth-message" id="bookings-message" role="status" hidden></p>
+      <div class="tour-status" id="bookings-status" role="status">Loading bookings…</div>
+      <div class="bookings-list" id="bookings-list"></div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/admin-bookings.js"></script>
+</body>
+</html>
