@@ -13,6 +13,8 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 
 ## Folder structure
 - index.html – main page; the header shows only "Log in" and "Sign up" (or the user area) and a hamburger menu (☰, on every screen size) with Destinations, Why us, Reviews and "Book a trip"; no quick search in the hero; no separate Tours section (the tours are on the back of the destination cards)
+- Hero (top of index.html): a tilted image carousel behind the text (.hero-reel, CSS only: 3 rows of photos that slide slowly, a navy layer on top, stops with prefers-reduced-motion)
+- image/ – photos for the hero carousel (im01.jpeg … im06.jpg); Vite copies them into the build
 - login.html – log in page (email and password, eye button to show or hide the password)
 - signup.html – sign up page (full name, email, password, eye button to show or hide the password)
 - Footer: every page has a link to the GitHub repository https://github.com/nakevska-math/Aventra-Go (index.html in its big footer, the other pages in a small footer)
