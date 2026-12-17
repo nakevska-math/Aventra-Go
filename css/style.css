@@ -252,24 +252,19 @@ p  { margin: 0 0 1em; }
 }
 
 /* No layer over the photos: they show in full colour, like on the destination cards.
-   The text sits on its own pink panel (.hero-panel) so it stays readable. */
+   No box behind the hero text either: only a soft white text-shadow keeps it readable. */
 
 @media (prefers-reduced-motion: reduce) {
   /* Paused, not removed: the row stays on screen as a still picture */
   .reel-tile { animation-play-state: paused !important; }
 }
 
-.hero-content { position: relative; max-width: 1180px; }
-/* Pink panel behind the hero text, so the navy text reads over the bright photos */
-.hero-panel {
-  width: fit-content;
-  max-width: 640px;
-  padding: 2.25rem 2.5rem;
-  background: rgba(255, 214, 220, 0.88); /* --blush */
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
+.hero-content {
+  position: relative;
+  max-width: 1180px;
+  /* Soft white glow round every letter, so the navy text floats over the photos */
+  --hero-glow: 0 0 2px rgba(255, 255, 255, 0.95), 0 2px 14px rgba(255, 255, 255, 0.9);
+  text-shadow: var(--hero-glow);
 }
 .hero h1 { color: var(--navy); max-width: 14ch; }
 /* Highlighter stripe in --salmon behind the italic word */
@@ -279,39 +274,27 @@ p  { margin: 0 0 1em; }
   background: linear-gradient(transparent 58%, var(--salmon) 58%, var(--salmon) 92%, transparent 92%);
   padding: 0 0.1em;
 }
-/* Eyebrow (tagline above the title): navy text on a --rose pill */
-.hero .eyebrow {
-  display: inline-block;
-  color: var(--navy);
-  background: var(--rose);
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-}
-/* Subheading: navy text with a --rose line on the left */
+/* Eyebrow (tagline above the title): small uppercase navy text, no pill */
+.hero .eyebrow { color: var(--navy); }
+/* Subheading: navy text, slightly bolder so it reads over the photos */
 .hero .lead {
   font-size: 1.2rem;
+  font-weight: 500;
   max-width: 52ch;
   color: var(--navy);
-  border-left: 4px solid var(--rose);
-  padding-left: 1rem;
   margin-bottom: 2.2rem;
 }
 
-/* Stats: small --mint cards with an --ice border */
+/* Stats: no box, just the big number and the small label under it */
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 2.5rem;
   list-style: none;
   padding: 0;
   margin: 2.5rem 0 0;
   color: var(--navy);
-}
-.hero-stats li {
-  background: var(--mint);
-  border: 2px solid var(--ice);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 1.25rem;
+  font-weight: 500;
 }
 .hero-stats strong { display: block; font-family: var(--font-head); font-size: 1.8rem; color: var(--navy); }
 
@@ -686,7 +669,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .section { padding: 4.5rem 0; }
   .dest-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
   .hero-stats { gap: 1.5rem; }
-  .hero-panel { padding: 1.5rem 1.4rem; }
   .features { grid-template-columns: 1fr; }
   .booking-form { padding: 1.6rem; }
   .form-row,

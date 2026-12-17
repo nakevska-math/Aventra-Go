@@ -13,7 +13,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 
 ## Folder structure
 - index.html – main page; the header shows only "Log in" and "Sign up" (or the user area) and a hamburger menu (☰, on every screen size) with Destinations, Why us, Reviews and "Book a trip"; no quick search in the hero; no separate Tours section (the tours are on the back of the destination cards)
-- Hero (top of index.html): a curved image carousel behind the text (.hero-reel, filled by js/hero-reel.js: one row of photos that moves right to left round the inside of a cylinder, flat in the centre, ends bend toward the viewer and fade out; no layer over the photos (full colour, like the destination cards); the text sits on a semi-transparent pink (--blush #FFD6DC) panel .hero-panel with navy text; paused with prefers-reduced-motion)
+- Hero (top of index.html): a curved image carousel behind the text (.hero-reel, filled by js/hero-reel.js: one row of photos that moves right to left round the inside of a cylinder, flat in the centre, ends bend toward the viewer and fade out; no layer over the photos (full colour, like the destination cards); no box behind the text either: navy text floats over the photos with a soft white text-shadow; paused with prefers-reduced-motion)
 - image/ – photos for the hero carousel (im01.jpeg … im06.jpg); imported in js/hero-reel.js, so Vite copies them into the build
 - login.html – log in page (email and password, eye button to show or hide the password)
 - signup.html – sign up page (full name, email, password, eye button to show or hide the password)
