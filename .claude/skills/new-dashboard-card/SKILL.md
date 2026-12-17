@@ -41,24 +41,19 @@ Always handle `error` (show a friendly message on the card, e.g. "Could not load
 - Any new view/function goes in a migration, is security_invoker (or checks is_admin()), and is listed in CLAUDE.md.
 
 ## Step 3. The card in the Aventra Go design
-HTML (inside the dashboard's card grid):
+HTML (inside `.stat-grid` in admin-dashboard.html): a small icon, the big number, a short label and a note.
 ```html
 <article class="stat-card" id="card-<name>">
-  <p class="stat-label">Revenue (Confirmed)</p>
+  <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- simple line icon --></svg></span>
   <p class="stat-value" data-value>…</p>
-  <p class="stat-note">Sum of total_price, Confirmed bookings</p>
+  <p class="stat-label">Revenue</p>
+  <p class="stat-note">From Confirmed bookings</p>
 </article>
 ```
-For grouped data (per status, per destination) use a short `<ul class="stat-list">` inside the card; status rows reuse `.status-badge--pending` / `--confirmed` / `--cancelled`.
+- Icon colors: `.stat-icon` (light teal) or `.stat-icon--coral` (light coral); alternate them along the row.
+- For grouped data (per status, per destination) do not squeeze a list into a card: add a `.dash-panel` section instead. Statuses use the CSS donut (`renderPerStatus`, conic-gradient with `--coral` / `--teal` / `--error`, legend with count and %); other groups use `barList()` (horizontal CSS bars). No chart library.
 
-CSS (add once to css/style.css under an "Admin dashboard" section, only existing variables):
-```css
-.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
-.stat-card { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--coral); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; }
-.stat-label { margin: 0; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.stat-value { margin: 0.4rem 0; font-family: var(--font-head); font-size: 2.2rem; color: var(--navy); }
-.stat-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
-```
+CSS already exists in css/style.css under "Admin dashboard" (only existing variables): cards and panels are white, `border-radius: var(--radius-xl)` (24px), `box-shadow: var(--shadow-soft)`, generous padding, on a `--sand` page background. Reuse these classes; do not add new colors or fonts.
 - Formatting: money with `Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" })` like js/admin-bookings.js; numbers with `toLocaleString`.
 - Set text with `textContent`, never `innerHTML`.
 - No new colors, fonts or logo changes. Check it on mobile (one column).

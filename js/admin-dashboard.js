@@ -1,8 +1,9 @@
 /* =========================================
    Aventra Go — Admin dashboard (Overview tab)
    Shows the agency's key numbers to an admin: 4 number cards and
-   4 small sections (bookings per status, travelers per destination,
-   most booked tours, latest bookings). It only reads data.
+   4 sections: a CSS donut chart (bookings per status), CSS bars
+   (travelers per destination, most booked tours) and a table
+   (latest 5 bookings). It only reads data.
 
    Rules used for the numbers (spec/admin-dashboard.md):
    - Revenue: sum of total_price of Confirmed bookings (null counts as 0).
@@ -79,7 +80,7 @@ function emptyText(text) {
 
 /**
  * A list of rows with a CSS bar each.
- * rows: [{ label (string or element), value (number), valueText, note, barClass }]
+ * rows: [{ label (string or element), value (number), valueText, note }]
  * The longest bar is the largest value in this list; 0 has no bar.
  */
 function barList(rows) {
@@ -95,7 +96,7 @@ function barList(rows) {
 
     const track = el("div", "bar-track");
     track.setAttribute("aria-hidden", "true"); // the number next to it says the same
-    const fill = el("span", `bar-fill${row.barClass ? ` ${row.barClass}` : ""}`);
+    const fill = el("span", "bar-fill");
     fill.style.width = max > 0 ? `${(row.value / max) * 100}%` : "0%";
     track.append(fill);
 
@@ -125,14 +126,65 @@ function renderActive(bookings) {
   setCard("card-travelers", travelers.toLocaleString("en-IE"));
 }
 
-/* Section: Bookings per status (always all three, also 0) */
+/* Section: Bookings per status, a donut chart made with CSS conic-gradient
+   (no chart library). Always all three statuses, also 0. */
+const STATUS_COLORS = {
+  Pending: "var(--coral)",
+  Confirmed: "var(--teal)",
+  Cancelled: "var(--error)",
+};
+
 function renderPerStatus(bookings) {
   const rows = STATUSES.map((status) => ({
-    label: statusBadge(status),
-    value: bookings.filter((b) => b.status === status).length,
-    barClass: `bar-fill--${status.toLowerCase()}`,
+    status,
+    count: bookings.filter((b) => b.status === status).length,
   }));
-  setPanel("panel-status", barList(rows));
+  const total = rows.reduce((sum, r) => sum + r.count, 0);
+  const percent = (count) => (total > 0 ? Math.round((count / total) * 100) : 0);
+
+  // The ring: each status gets a slice from "start%" to "end%" of the circle
+  const donut = el("div", "donut");
+  if (total > 0) {
+    let start = 0;
+    const slices = rows.map((r) => {
+      const end = start + (r.count / total) * 100;
+      const slice = `${STATUS_COLORS[r.status]} ${start}% ${end}%`;
+      start = end;
+      return slice;
+    });
+    donut.style.background = `conic-gradient(${slices.join(", ")})`;
+  } else {
+    donut.classList.add("donut--empty"); // grey ring when there are no bookings
+  }
+  // Screen readers hear the numbers instead of seeing the colors
+  donut.setAttribute("role", "img");
+  donut.setAttribute(
+    "aria-label",
+    total > 0
+      ? `${plural(total, "booking")}: ` + rows.map((r) => `${r.status} ${r.count} (${percent(r.count)}%)`).join(", ")
+      : "No bookings yet"
+  );
+  const center = el("div", "donut-center");
+  center.setAttribute("aria-hidden", "true");
+  center.append(el("span", "donut-total", total.toLocaleString("en-IE")), el("span", "donut-caption", total === 1 ? "booking" : "bookings"));
+  donut.append(center);
+
+  // The legend: color dot, status, count and percentage
+  const legend = el("ul", "donut-legend");
+  rows.forEach((r) => {
+    const item = el("li", "legend-row");
+    item.append(
+      el("span", `legend-dot legend-dot--${r.status.toLowerCase()}`),
+      el("span", "legend-name", r.status),
+      el("span", "legend-count", r.count.toLocaleString("en-IE")),
+      el("span", "legend-percent", `${percent(r.count)}%`)
+    );
+    legend.append(item);
+  });
+
+  const chart = el("div", "donut-chart");
+  chart.append(donut, legend);
+  setPanel("panel-status", chart);
 }
 
 /* Section: Travelers per destination (active bookings only) */
@@ -179,7 +231,7 @@ function renderTopTours(bookings) {
   setPanel("panel-tours", rows.length ? barList(rows) : emptyText("No bookings yet."));
 }
 
-/* Section: Latest bookings (5 newest, any status) */
+/* Section: Latest 5 bookings (any status), a small table */
 function renderLatest(bookings) {
   const latest = bookings.slice(0, 5); // already sorted newest first
   if (latest.length === 0) {
@@ -187,23 +239,41 @@ function renderLatest(bookings) {
     return;
   }
 
-  const list = el("ul", "latest-list");
-  latest.forEach((b) => {
-    const item = el("li", "latest-row");
-    const text = el("div", "latest-text");
-    text.append(
-      el("p", "latest-name", (b.customer && b.customer.full_name) || "Unknown customer"),
-      el("p", "latest-tour", (b.tour && b.tour.title) || "Tour"),
-      el(
-        "p",
-        "latest-meta",
-        `${plural(Number(b.travelers ?? 0), "traveler")} · ${priceFormat.format(money(b.total_price))} · ${dateFormat.format(new Date(b.created_at))}`
-      )
-    );
-    item.append(text, statusBadge(b.status));
-    list.append(item);
+  const table = el("table", "latest-table");
+  const headRow = el("tr");
+  ["Customer", "Tour", "Travelers", "Total", "Date", "Status"].forEach((title) => {
+    const th = el("th", null, title);
+    th.scope = "col";
+    headRow.append(th);
   });
-  setPanel("panel-latest", list);
+  const head = el("thead");
+  head.append(headRow);
+  table.append(head);
+
+  const body = el("tbody");
+  latest.forEach((b) => {
+    const row = el("tr");
+    // data-label: the column name shown on phones, where each row becomes a small card
+    const cell = (label, content, className) => {
+      const td = el("td", className);
+      td.dataset.label = label;
+      if (typeof content === "string") td.textContent = content;
+      else td.append(content);
+      row.append(td);
+    };
+    cell("Customer", (b.customer && b.customer.full_name) || "Unknown customer", "latest-name");
+    cell("Tour", (b.tour && b.tour.title) || "Tour");
+    cell("Travelers", Number(b.travelers ?? 0).toLocaleString("en-IE"), "is-number");
+    cell("Total", priceFormat.format(money(b.total_price)), "is-number");
+    cell("Date", dateFormat.format(new Date(b.created_at)), "latest-date");
+    cell("Status", statusBadge(b.status));
+    body.append(row);
+  });
+  table.append(body);
+
+  const wrap = el("div", "table-wrap");
+  wrap.append(table);
+  setPanel("panel-latest", wrap);
 }
 
 /* ---------- Load ---------- */

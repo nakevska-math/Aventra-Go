@@ -32,6 +32,7 @@ Admin only. A customer who opens an admin page sees a "no access" message and no
 ### Header and admin tabs
 
 - For a logged-in admin, the header shows only ONE admin link, "Admin", next to "My bookings", the user's name and "Log out". It opens `/admin-dashboard.html`. The old "Admin bookings" header link is removed.
+- On the two admin pages the header is minimal: only the user's name, "Admin" and "Log out" (no "Back to home" and no "My bookings"; the logo leads home).
 - The "Admin" link is marked as the current page on both admin pages (dashboard and Admin bookings).
 - Customers and logged-out visitors do not see the "Admin" link.
 - Both admin pages show two simple tabs at the top of the content, under the header: "Overview" (`/admin-dashboard.html`) and "Bookings" (`/admin-bookings.html`). The tab of the open page is highlighted.
@@ -47,7 +48,7 @@ Admin only. A customer who opens an admin page sees a "no access" message and no
 
 ### Overview (dashboard)
 
-**Row of 4 number cards** (4 in a row on desktop, 2 on tablets, 1 on phones). Each card has a short title, a big number and a small note that explains the rule:
+**Row of 4 number cards** (4 in a row on desktop, 2 on tablets, 1 on phones). Each card has a small icon, a big number, a short label and a small note that explains the rule:
 
 1. **Revenue**: sum of `total_price` of Confirmed bookings, in euros (e.g. "€12,450"). Note: "From Confirmed bookings".
 2. **Active bookings**: number of Pending + Confirmed bookings. Note: "Pending + Confirmed".
@@ -56,12 +57,12 @@ Admin only. A customer who opens an admin page sees a "no access" message and no
 
 **Statistics sections** under the cards, each a small white box with a title:
 
-- **Bookings per status**: three rows (Pending, Confirmed, Cancelled), always in this order, also when a count is 0. Each row: the status label in its usual color, a horizontal bar, and the number. The bars are made with CSS only (no chart library). The bar length is relative to the largest count in this section.
+- **Bookings per status**: a donut (ring) chart made with CSS `conic-gradient` only (no chart library), with the total number of bookings in the middle. Colors: Pending coral, Confirmed teal, Cancelled red. Next to it a legend with all three statuses, always in this order, also when a count is 0: color dot, status, count and percentage of all bookings (rounded, so the sum can be 99% or 101%). No bookings: a grey ring with 0. The ring has an `aria-label` with the same numbers for screen readers.
 - **Travelers per destination**: one row per destination that has travelers in active bookings, as "Name, Country" ("Other" for tours with no destination). Each row: the name, a horizontal bar and the number of travelers. Sorted highest first. When there are none: "No travelers yet."
 - **Most booked tours**: the top 5 tours by number of active bookings (ties: more travelers first, then by title). Each row: tour title, a horizontal bar and the number of active bookings, with the travelers as a small note (e.g. "7 travelers"). Tours with 0 active bookings are not shown. When there are none: "No bookings yet."
-- **Latest bookings**: the 5 newest bookings (by `created_at`), any status. Each row: customer full name ("Unknown customer" when empty), tour title, travelers, total price, status label and booking date (e.g. "17 Dec 2026"). Phone, note and admin comment are not shown. When there are none: "There are no bookings yet."
+- **Latest 5 bookings**: a clean table of the 5 newest bookings (by `created_at`), any status, with the columns Customer, Tour, Travelers, Total, Date and Status. On phones each row becomes a small card. Each row: customer full name ("Unknown customer" when empty), tour title, travelers, total price, status label and booking date (e.g. "17 Dec 2026"). Phone, note and admin comment are not shown. When there are none: "There are no bookings yet."
 
-**Design**: clean and easy to read, with plenty of white space, the existing Aventra Go colors, fonts and card style, and no extra buttons. The only clickable parts are the tabs and the header. The numbers are loaded when the page opens; reloading the page shows the newest numbers.
+**Design**: modern, clean and easy to read: white cards and sections with soft shadows and rounded corners (24px) on a light sand background, plenty of white space, the existing Aventra Go colors and fonts, and no extra buttons. "Most booked tours" and "Latest 5 bookings" use the full width. The only clickable parts are the tabs and the header. The numbers are loaded when the page opens; reloading the page shows the newest numbers.
 
 **Messages**:
 - While loading: each card shows "…" and each section shows "Loading…".

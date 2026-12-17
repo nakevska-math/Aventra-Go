@@ -173,14 +173,19 @@ async function getProfile(user) {
   };
 }
 
+// On the admin pages the header stays minimal: name, "Admin" and "Log out"
+function isAdminPage() {
+  return window.location.pathname.startsWith("/admin-");
+}
+
 // One "Admin" link opens the dashboard; the admin pages have their own tabs (Overview, Bookings)
 function addAdminLink(area) {
   const link = document.createElement("a");
   link.href = "/admin-dashboard.html";
   link.className = "auth-link auth-admin";
   link.textContent = "Admin";
-  if (window.location.pathname.startsWith("/admin-")) link.setAttribute("aria-current", "page");
-  $(".auth-my-bookings", area).after(link);
+  if (isAdminPage()) link.setAttribute("aria-current", "page");
+  $(".auth-logout", area).before(link);
 }
 
 function renderLoggedOut(area) {
@@ -196,8 +201,10 @@ async function renderLoggedIn(area, user) {
     <a href="/my-bookings.html" class="auth-link auth-my-bookings">My bookings</a>
     <button type="button" class="btn btn-small btn-ghost auth-logout">Log out</button>
   `;
-  // Mark the link when we are already on the My bookings page
-  if (window.location.pathname.startsWith("/my-bookings")) {
+  if (isAdminPage()) {
+    $(".auth-my-bookings", area).remove(); // fewer links on the admin pages
+  } else if (window.location.pathname.startsWith("/my-bookings")) {
+    // Mark the link when we are already on the My bookings page
     $(".auth-my-bookings", area).setAttribute("aria-current", "page");
   }
   const nameEl = $(".auth-user-name", area);

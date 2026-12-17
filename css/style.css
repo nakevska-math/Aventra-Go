@@ -17,6 +17,8 @@
 
   --radius: 16px;
   --radius-sm: 10px;
+  --radius-xl: 24px;
+  --shadow-soft: 0 4px 24px rgba(15, 42, 61, 0.06);
   --shadow: 0 10px 30px rgba(15, 42, 61, 0.10);
   --shadow-lg: 0 20px 50px rgba(15, 42, 61, 0.18);
 
@@ -824,51 +826,116 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
    Admin dashboard (admin-dashboard.html)
    Cards follow .claude/skills/new-dashboard-card/SKILL.md
    ========================================= */
-.dashboard-container { max-width: 1080px; }
+.dashboard-page { background: var(--sand); }
+.dashboard-container { max-width: 1120px; }
 .dashboard[hidden] { display: none; }
 .dashboard-container > .auth-message { margin-bottom: 1.25rem; }
 .dashboard-container .tour-status .btn { margin-top: 0.5rem; }
 
+/* Number cards: icon, big number, short label */
 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-.stat-card { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--coral); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; }
-.stat-label { margin: 0; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.stat-value { margin: 0.4rem 0; font-family: var(--font-head); font-size: 2.2rem; color: var(--navy); line-height: 1.15; overflow-wrap: anywhere; }
-.stat-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
-
-.dash-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
-.dash-panel {
+.stat-card {
   background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.6rem 1.8rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  padding: 1.75rem;
   min-width: 0;
 }
-.dash-title { font-size: 1.2rem; margin: 0 0 1.25rem; color: var(--navy); }
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1.25rem;
+  border-radius: 14px;
+  background: #e6f3f4; /* light teal, same as the Confirmed badge */
+  color: var(--teal);
+}
+.stat-icon--coral { background: #fdeee9; color: var(--coral-dark); } /* light coral, same as the Pending badge */
+.stat-value { margin: 0; font-family: var(--font-head); font-size: 2.2rem; color: var(--navy); line-height: 1.15; overflow-wrap: anywhere; }
+.stat-label { margin: 0.35rem 0 0; font-weight: 600; color: var(--ink); }
+.stat-note { margin: 0.15rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
+/* Sections */
+.dash-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+.dash-panel {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  padding: 2rem;
+  min-width: 0;
+}
+.dash-panel--wide { grid-column: 1 / -1; }
+.dash-title { font-size: 1.2rem; margin: 0 0 1.5rem; color: var(--navy); }
 .dash-empty { margin: 0; color: var(--muted); }
 
+/* Donut chart made with CSS conic-gradient (no chart library) */
+.donut-chart { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.donut {
+  position: relative;
+  flex-shrink: 0;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+}
+.donut--empty { background: var(--line); }
+.donut-center {
+  position: absolute;
+  inset: 24px; /* the ring is 24px thick */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--white);
+}
+.donut-total { font-family: var(--font-head); font-size: 2rem; line-height: 1; color: var(--navy); }
+.donut-caption { margin-top: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+
+.donut-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; flex: 1; min-width: 180px; }
+.legend-row { display: grid; grid-template-columns: auto 1fr auto 3.2rem; align-items: center; gap: 0.75rem; }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+.legend-dot--pending { background: var(--coral); }
+.legend-dot--confirmed { background: var(--teal); }
+.legend-dot--cancelled { background: var(--error); }
+.legend-name { font-weight: 500; color: var(--ink); }
+.legend-count { font-weight: 600; color: var(--navy); }
+.legend-percent { text-align: right; font-size: 0.9rem; color: var(--muted); }
+
 /* Horizontal bars made with CSS (no chart library) */
-.bar-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-.bar-row { display: grid; grid-template-columns: minmax(0, 11rem) 1fr auto; align-items: center; gap: 0.9rem; }
-.bar-label { min-width: 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
-.bar-label .status-badge { display: inline-block; }
+.bar-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 12rem) 1fr auto; align-items: center; gap: 1rem; }
+.bar-label { min-width: 0; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
 .bar-note { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
-.bar-track { height: 10px; background: var(--sand); border-radius: 999px; overflow: hidden; }
+.bar-track { height: 12px; background: var(--sand); border-radius: 999px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
-.bar-fill--pending { background: var(--coral); }
-.bar-fill--confirmed { background: var(--teal); }
-.bar-fill--cancelled { background: var(--error); }
+#panel-tours .bar-fill { background: var(--coral); }
 .bar-value { min-width: 2.5rem; text-align: right; font-weight: 600; color: var(--navy); }
 
-/* Latest bookings */
-.latest-list { list-style: none; margin: 0; padding: 0; }
-.latest-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--line); }
-.latest-row:first-child { border-top: 0; padding-top: 0; }
-.latest-text { min-width: 0; }
-.latest-text p { margin: 0; overflow-wrap: anywhere; }
+/* Latest 5 bookings table */
+.table-wrap { overflow-x: auto; }
+.latest-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.latest-table th {
+  padding: 0 1rem 0.85rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.latest-table td { padding: 1rem; border-top: 1px solid var(--line); vertical-align: middle; overflow-wrap: anywhere; }
+.latest-table th:first-child,
+.latest-table td:first-child { padding-left: 0; }
+.latest-table th:last-child,
+.latest-table td:last-child { padding-right: 0; text-align: right; }
+.latest-table .is-number { text-align: right; white-space: nowrap; }
+.latest-table th:nth-child(3),
+.latest-table th:nth-child(4) { text-align: right; }
 .latest-name { font-weight: 600; color: var(--navy); }
-.latest-tour { color: var(--ink); }
-.latest-meta { font-size: 0.85rem; color: var(--muted); }
+.latest-date { white-space: nowrap; color: var(--muted); }
 
 @media (max-width: 1000px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
@@ -880,9 +947,21 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
 @media (max-width: 600px) {
   .stat-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .dash-grid { gap: 1rem; margin-top: 1.5rem; }
-  .dash-panel { padding: 1.3rem 1.2rem; }
+  .stat-card { padding: 1.4rem; }
+  .dash-grid { gap: 1rem; margin-top: 1rem; }
+  .dash-panel { padding: 1.5rem 1.25rem; }
+  .donut-chart { justify-content: center; }
   .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
   .bar-track { grid-column: 1 / -1; grid-row: 2; }
   .admin-tab { padding: 0.6rem 0.8rem; }
+
+  /* The table becomes a small card per booking */
+  .latest-table thead { display: none; }
+  .latest-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .latest-table tbody tr:first-child { border-top: 0; padding-top: 0; }
+  .latest-table td { display: block; padding: 0; border: 0; text-align: left; }
+  .latest-table td::before { content: attr(data-label); display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .latest-table td:first-child,
+  .latest-table td:last-child { padding: 0; text-align: left; }
+  .latest-table .is-number { text-align: left; }
 }

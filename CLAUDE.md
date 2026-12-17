@@ -16,9 +16,9 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - login.html – log in page (email and password)
 - signup.html – sign up page (full name, email, password)
 - my-bookings.html – the logged-in user's own bookings (logged out -> login.html)
-- admin-dashboard.html – admin only, tab "Overview": 4 number cards (revenue from Confirmed, active bookings, travelers, tours) and sections with CSS bars (bookings per status, travelers per destination, most booked tours, latest 5 bookings) (logged out -> login.html, customer -> "no access" message)
+- admin-dashboard.html – admin only, tab "Overview": 4 number cards with an icon (revenue from Confirmed, active bookings, travelers, tours), a CSS conic-gradient donut chart with legend for bookings per status, CSS bars for travelers per destination and most booked tours, and a "Latest 5 bookings" table (logged out -> login.html, customer -> "no access" message)
 - admin-bookings.html – admin only, tab "Bookings": all bookings, filters (status, destination, tour), change status and comment (logged out -> login.html, customer -> "no access" message)
-- Admin area: the header shows one "Admin" link (admins only) that opens admin-dashboard.html; both admin pages have the tabs "Overview" and "Bookings"
+- Admin area: the header shows one "Admin" link (admins only) that opens admin-dashboard.html; on the admin pages the header shows only the name, "Admin" and "Log out"; both admin pages have the tabs "Overview" and "Bookings"
 - vite.config.js – tells Vite to build every HTML page (add new pages here)
 - css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
 - js/main.js – home page behaviour
