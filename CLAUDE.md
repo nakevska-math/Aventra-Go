@@ -19,9 +19,10 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.gi
 - css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
 - js/main.js – home page behaviour
 - js/auth.js – sign up, log in, log out and the user name in the header
+- js/tours.js – tours list on the home page, loaded from Supabase, with a destination filter
 - js/supabaseClient.js – Supabase connection, reads the keys from .env
 - vercel.json – Vercel rule: send unknown paths to /index.html
-- supabase/migrations/ – SQL for tables, triggers and RLS policies
+- supabase/migrations/ – SQL for tables, triggers and RLS policies, and seed data (run by hand in the Supabase SQL Editor)
 - spec/ – spec template and feature specs
 - .claude/commands/spec.md – /spec command that creates a feature spec and branch
 - .claude/skills/ – custom skills for repeated tasks

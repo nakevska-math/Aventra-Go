@@ -304,6 +304,26 @@ p  { margin: 0 0 1em; }
 .tour-card ul { list-style: none; padding: 0; margin: 1.2rem 0 0; }
 .tour-card li { padding: 0.45rem 0 0.45rem 1.7rem; position: relative; }
 .tour-card li::before { content: "✓"; position: absolute; left: 0; color: var(--coral); font-weight: 700; }
+
+/* Tour cards from the database (js/tours.js) */
+.tour-card--db { display: flex; flex-direction: column; padding: 1.8rem; }
+.tour-card--db .tag { align-self: flex-start; }
+.tour-card--db h3 { margin: 0.9rem 0 0; }
+.tour-desc {
+  margin: 0.6rem 0 1rem;
+  color: var(--muted);
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* long descriptions are cut after 3 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tour-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; color: var(--ink); margin-bottom: 1rem; }
+.tour-count { text-align: center; color: var(--muted); font-size: 0.9rem; margin: -1.5rem 0 1.5rem; }
+.tour-count:empty { display: none; }
+.tour-status { text-align: center; color: var(--muted); padding: 1.5rem 0; }
+.tour-status[hidden] { display: none; }
+.tour-status .btn { margin-top: 0.5rem; }
 .badge {
   position: absolute;
   top: -12px; right: 1.5rem;
