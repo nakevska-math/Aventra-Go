@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin overview — Aventra Go</title>
+  <meta name="description" content="Key numbers of the Aventra Go travel agency." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page dashboard-page">
+
+  <!-- ===== Header ===== -->
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Aventra Go home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L16 8 L23 21 Z" fill="currentColor"/></svg>
+        </span>
+        Aventra<span>Go</span>
+      </a>
+      <div class="page-nav">
+        <!-- Filled by js/auth.js: the user's name, "Admin" and "Log out" -->
+        <div class="auth-area" id="auth-area" aria-live="polite"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="bookings-main">
+    <div class="container dashboard-container">
+      <p class="eyebrow">Aventra Go team</p>
+      <h1 class="auth-title">Overview</h1>
+
+      <!-- Shown only to admins (js/admin-dashboard.js) -->
+      <nav class="admin-tabs" id="admin-tabs" aria-label="Admin sections" hidden>
+        <a href="/admin-dashboard.html" class="admin-tab" aria-current="page">Overview</a>
+        <a href="/admin-bookings.html" class="admin-tab">Bookings</a>
+      </nav>
+
+      <p class="auth-message auth-message--error" id="dashboard-message" role="status" hidden></p>
+      <div class="tour-status" id="dashboard-status" role="status">Loading…</div>
+
+      <div class="dashboard" id="dashboard" hidden>
+        <!-- Number cards (see .claude/skills/new-dashboard-card/SKILL.md) -->
+        <div class="stat-grid">
+          <article class="stat-card" id="card-revenue">
+            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6.5A6 6 0 1 0 17 17.5"/><path d="M4 10.5h9M4 13.5h9"/></svg></span>
+            <p class="stat-value" data-value>…</p>
+            <p class="stat-label">Revenue</p>
+            <p class="stat-note">From Confirmed bookings</p>
+          </article>
+          <article class="stat-card" id="card-active">
+            <span class="stat-icon stat-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span>
+            <p class="stat-value" data-value>…</p>
+            <p class="stat-label">Active bookings</p>
+            <p class="stat-note">Pending + Confirmed</p>
+          </article>
+          <article class="stat-card" id="card-travelers">
+            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span>
+            <p class="stat-value" data-value>…</p>
+            <p class="stat-label">Travelers</p>
+            <p class="stat-note">In active bookings</p>
+          </article>
+          <article class="stat-card" id="card-tours">
+            <span class="stat-icon stat-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+            <p class="stat-value" data-value>…</p>
+            <p class="stat-label">Tours</p>
+            <p class="stat-note">In the catalogue</p>
+          </article>
+        </div>
+
+        <!-- Statistics sections -->
+        <div class="dash-grid">
+          <section class="dash-panel" id="panel-status" aria-labelledby="panel-status-title">
+            <h2 class="dash-title" id="panel-status-title">Bookings per status</h2>
+            <div data-body><p class="dash-empty">Loading…</p></div>
+          </section>
+          <section class="dash-panel" id="panel-destinations" aria-labelledby="panel-destinations-title">
+            <h2 class="dash-title" id="panel-destinations-title">Travelers per destination</h2>
+            <div data-body><p class="dash-empty">Loading…</p></div>
+          </section>
+          <section class="dash-panel dash-panel--wide" id="panel-tours" aria-labelledby="panel-tours-title">
+            <h2 class="dash-title" id="panel-tours-title">Most booked tours</h2>
+            <div data-body><p class="dash-empty">Loading…</p></div>
+          </section>
+          <section class="dash-panel dash-panel--wide" id="panel-latest" aria-labelledby="panel-latest-title">
+            <h2 class="dash-title" id="panel-latest-title">Latest 5 bookings</h2>
+            <div data-body><p class="dash-empty">Loading…</p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/admin-dashboard.js"></script>
+</body>
+</html>
