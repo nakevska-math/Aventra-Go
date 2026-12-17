@@ -12,7 +12,7 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - Vercel for hosting, deployed automatically from the main branch
 
 ## Folder structure
-- index.html – main page; the header shows only "Log in" and "Sign up" (or the user area) and a hamburger menu (☰, on every screen size) with Destinations, Tours, Why us, Reviews and "Book a trip"; no quick search in the hero
+- index.html – main page; the header shows only "Log in" and "Sign up" (or the user area) and a hamburger menu (☰, on every screen size) with Destinations, Why us, Reviews and "Book a trip"; no quick search in the hero; no separate Tours section (the tours are on the back of the destination cards)
 - login.html – log in page (email and password, eye button to show or hide the password)
 - signup.html – sign up page (full name, email, password, eye button to show or hide the password)
 - Footer: every page has a link to the GitHub repository https://github.com/nakevska-math/Aventra-Go (index.html in its big footer, the other pages in a small footer)
@@ -24,12 +24,11 @@ Project requirements: this file (CLAUDE.md). Feature specs: spec/<feature>.md.
 - css/style.css – styles (keep the current Aventra Go colors, fonts and logo)
 - js/main.js – home page behaviour (hamburger menu open/close, sticky header, reviews slider)
 - js/auth.js – sign up, log in, log out, the user name, "My bookings" link and (admins only) one "Admin" link in the header, the show/hide password button and the year in the small footer
-- js/booking.js – booking form on the home page, saves a new booking to Supabase
+- js/booking.js – booking form on the home page, saves a new booking to Supabase; any button with data-tour-id (the "Book" buttons on the flip cards) selects that tour in the form
 - js/my-bookings.js – My bookings page: list, edit and delete own Pending bookings
 - js/admin-dashboard.js – Admin dashboard (Overview): reads bookings and tours with RLS and calculates the numbers in the browser (no views or migrations)
 - js/admin-bookings.js – Admin bookings page: list all bookings, filter by status, destination and tour, change status and admin comment
-- js/tours.js – tours list on the home page, loaded from Supabase, with a destination filter
-- js/destinations.js – destination card deck on the home page (drag, arrows, dots), loaded from Supabase; clicking a card filters the tours list
+- js/destinations.js – destination flip cards on the home page, loaded from Supabase: a grid (3 / 2 / 1 per row), front = photo (destinations.image_url), name, country and "From €...", back = that destination's tours (dates, days, price, "Book"); one real <button> with aria-expanded per card, only one card flipped at a time, no 3D turn with prefers-reduced-motion; "Book" selects the tour in the booking form (logged out -> login.html)
 - js/supabaseClient.js – Supabase connection, reads the keys from .env
 - vercel.json – Vercel rule: send unknown paths to /index.html
 - supabase/migrations/ – SQL for tables, triggers and RLS policies, and seed data (run by hand in the Supabase SQL Editor, in number order). 005_lock_booking_price.sql: total_price is calculated only on insert or when travelers or tour_id change. 006_destination_cards.sql: adds destinations.image_url (photo of the destination card). 007_sample_bookings.sql: 12 demo bookings (note starts with "[demo N]") for the existing customer profiles; sign up demo customers first

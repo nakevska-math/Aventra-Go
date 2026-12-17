@@ -125,7 +125,7 @@ function updateSummary() {
   summary.hidden = false;
 }
 
-// Called by a "Book" button on a tour card (see js/tours.js)
+// Called by a "Book" button on a destination flip card (see js/destinations.js)
 function chooseTour(id) {
   if (!toursLoaded) {
     pendingTourId = id; // chosen as soon as the tours arrive
@@ -291,7 +291,7 @@ $("#form-reset").addEventListener("click", () => {
 });
 
 // "Book" buttons on tour cards. One listener on the page also works for
-// cards that js/tours.js adds later, after the data arrives from Supabase.
+// cards that js/destinations.js adds later, after the data arrives from Supabase.
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-tour-id]");
   if (btn) chooseTour(btn.dataset.tourId);

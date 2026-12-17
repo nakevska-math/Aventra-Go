@@ -33,7 +33,6 @@
         <!-- Hamburger menu: opened and closed by js/main.js -->
         <nav class="site-nav" id="site-nav" aria-label="Main menu">
           <a href="#destinations">Destinations</a>
-          <a href="#tours">Tours</a>
           <a href="#why">Why us</a>
           <a href="#reviews">Reviews</a>
           <a href="#book" class="btn btn-small">Book a trip</a>
@@ -60,45 +59,11 @@
     </section>
 
     <!-- ===== Destinations ===== -->
-    <section class="section" id="destinations">
+    <section class="section" id="destinations" aria-label="Destinations">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Popular right now</p>
-          <h2>Featured destinations</h2>
-          <p>Places our travelers keep coming back to. Each trip can be adjusted to your dates, budget and pace.</p>
-        </div>
-
-        <!-- Filled by js/destinations.js with one card per destination from the database -->
-        <div class="dest-deck-wrap">
-          <div class="dest-deck" id="dest-deck" hidden tabindex="0" role="region" aria-roledescription="card deck" aria-label="Destinations. Use the left and right arrow keys to browse, Enter to see tours."></div>
-          <div class="tour-status" id="dest-status" role="status">Loading destinations…</div>
-          <p class="visually-hidden" id="dest-live" aria-live="polite"></p>
-          <div class="review-controls" id="dest-controls" hidden>
-            <button class="round-btn" id="dest-prev" type="button" aria-label="Previous destination">←</button>
-            <div class="dots" id="dest-dots"></div>
-            <button class="round-btn" id="dest-next" type="button" aria-label="Next destination">→</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Tours ===== -->
-    <section class="section section-alt" id="tours">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Ready to book</p>
-          <h2>Our tours</h2>
-          <p>Upcoming trips with fixed dates and prices. Choose a destination to see only its tours.</p>
-        </div>
-
-        <!-- Filled by js/tours.js with "All" + one chip per destination -->
-        <div class="filter-bar" id="tour-filter" role="group" aria-label="Filter tours by destination"></div>
-
-        <p class="tour-count" id="tour-count" aria-live="polite"></p>
-        <div class="tour-status" id="tour-status" role="status">Loading tours…</div>
-
-        <!-- Filled by js/tours.js with one card per tour from the database -->
-        <div class="tour-grid" id="tour-grid"></div>
+        <!-- Filled by js/destinations.js: one flip card per destination, with its tours on the back -->
+        <div class="dest-grid" id="dest-grid"></div>
+        <div class="tour-status" id="dest-status" role="status">Loading destinations…</div>
       </div>
     </section>
 
@@ -253,7 +218,6 @@
       <div>
         <h4>Explore</h4>
         <a href="#destinations">Destinations</a>
-        <a href="#tours">Tours</a>
         <a href="#why">Why us</a>
         <a href="#book">Book a trip</a>
       </div>
@@ -281,7 +245,6 @@
 
   <script type="module" src="/js/main.js"></script>
   <script type="module" src="/js/auth.js"></script>
-  <script type="module" src="/js/tours.js"></script>
   <script type="module" src="/js/destinations.js"></script>
   <script type="module" src="/js/booking.js"></script>
 </body>
