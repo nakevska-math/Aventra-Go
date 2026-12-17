@@ -70,6 +70,7 @@ No new tables or columns. The existing table and column names do not change.
 - The seed file is run only by the project owner in the Supabase SQL Editor. It is never run from the website.
 - The home page reads only `tours` and `destinations`. It never reads `bookings` or other users' `profiles`.
 - The frontend uses only the Supabase anon key. No new triggers, database functions or policies are needed.
+- `supabase/migrations/004_grants.sql` gives the `anon` and `authenticated` roles the basic table permissions (GRANT). Without them Supabase answers "permission denied for table" before RLS is checked. The GRANTs only allow the operation types; RLS policies and triggers still decide which rows and changes are allowed.
 
 ## Pages and UI
 
