@@ -1,12 +1,17 @@
-# Welcome Screen Look for Log in and Sign up
+# New Look for Sign up (Welcome Screen) and Log in (Smoky Glass)
 
 Branch: `feature/auth-welcome-screen`
 
 ## Summary
 
-Give the Log in and Sign up pages the look of a modern mobile "welcome screen": a travel photo across the top of the card with a soft curved bottom edge, a big centred title with "Aventra Go" highlighted, a short description, a full-width main button and a small "Already have an account? / Don't have an account?" link under it, all appearing with a gentle entry animation. The pages keep working exactly as they do now; only the look and the motion change.
+Give the two account pages a modern, travel-app look:
 
-The reference design was a React + framer-motion + shadcn/ui component. This app uses plain HTML, CSS and JavaScript (no React, no new libraries), so the same look and motion are rebuilt with plain CSS (and a few lines of JS only if needed). The reference brand name ("Doorin"), its text and its external photo are **not** copied: the pages use Aventra Go's own name, text, fonts, colors and photos from `image/`.
+- **Sign up** looks like a mobile "welcome screen": a travel photo across the top of the card with a soft curved bottom edge, a big centred title with "Aventra Go" highlighted, a short description, the form, a full-width main button and a small "Already have an account? Log in" link, all appearing with a gentle entry animation.
+- **Log in** (the "Welcome back" page with the demo admin account) has a dark full-page background with slowly moving smoke in the Aventra Go colors, and the login form sits in the centre on a "glass" card (see-through, with the background blurred behind it).
+
+The pages keep working exactly as they do now; only the look and the motion change.
+
+The reference designs were React components (framer-motion, shadcn/ui, `SmokeyBackground` / `LoginForm`). This app uses plain HTML, CSS and JavaScript (no React, no new libraries), so the same look and motion are rebuilt with plain CSS and a small plain-JavaScript canvas for the smoke. The reference brand name ("Doorin"), its text and its external photo are **not** copied: the pages use Aventra Go's own name, text, fonts, colors and photos from `image/`.
 
 ## Role
 
@@ -15,33 +20,50 @@ Both. Visitors (logged out) see these pages to sign up or log in; customers and 
 ## User stories
 
 - As a visitor, I want the Sign up page to feel welcoming and look like a travel app, so that I want to create an account.
-- As a customer or admin, I want the Log in page to look clean and friendly, so that logging in feels quick and easy.
+- As a customer or admin, I want the Log in page to look striking and modern, so that logging in feels like part of the travel experience.
+- As a visitor trying the app, I want to see the demo admin email and password on the Log in page, so that I can try the admin area.
 - As a visitor, I want to switch between Log in and Sign up with one clear link, so that I don't get lost.
-- As a user who is sensitive to motion, I want the animation to be turned off when my device asks for reduced motion, so that the page is comfortable to use.
+- As a user who is sensitive to motion, I want the animations and the moving smoke to stop when my device asks for reduced motion, so that the page is comfortable to use.
 
 ## Functional requirements
 
-- **Card layout (both pages), from top to bottom:**
-  1. A travel photo across the full width of the card, with a curved (elliptical) bottom edge, like the reference design.
-  2. An eyebrow line (as now: "Welcome back" on Log in, "Start exploring" on Sign up).
-  3. A big centred title in the Aventra Go heading font with the brand name highlighted, e.g. "Welcome back to **Aventra Go**" (Log in) and "Welcome to **Aventra Go**" (Sign up).
-  4. A short centred description in a softer text color (one sentence, e.g. "Discover and book unforgettable tours with Aventra Go.").
-  5. The form fields, exactly as today (see below).
-  6. A full-width, large main button: "Log in" on Log in, "Create account" on Sign up.
-  7. A small centred secondary link: on Sign up "Already have an account? **Log in**" (goes to `/login.html`); on Log in "Don't have an account? **Sign up**" (goes to `/signup.html`). The bold part uses the brand color.
-- **Form behaviour stays the same as the `auth` spec:**
-  - Sign up: Full name (at least 2 characters), Email (valid format), Password (at least 6 characters), with the eye button to show or hide the password and the hint "At least 6 characters."
-  - Log in: Email and Password with the eye button; wrong email or password shows the error message.
-  - The demo admin box on the Log in page stays (it may be restyled to fit the new card).
-  - Error messages, the "Check your email to confirm your account" message, the redirect to the home page after success and the redirect away when already logged in all keep working.
-- **Photo:** one photo from the existing `image/` folder per page, imported so Vite copies it into the build: `image/im01.jpeg` (Santorini) on Sign up and `image/im05.jpeg` (Marrakech at sunset) on Log in. It is decorative, so it has an empty alt text; it must not push the form below the fold on a normal laptop screen (the photo height is limited).
+### Sign up page — welcome screen look
+
+- **Card layout, from top to bottom:**
+  1. A travel photo (`image/im01.jpeg`, Santorini) across the full width of the card, with a curved (elliptical) bottom edge.
+  2. The eyebrow line "Start exploring".
+  3. A big centred title in the Aventra Go heading font: "Welcome to **Aventra Go**", with "Aventra Go" in `--teal-dark`.
+  4. A short centred description in a softer text color: "Discover and book unforgettable tours with Aventra Go."
+  5. The form fields, exactly as today: Full name (at least 2 characters), Email (valid format), Password (at least 6 characters) with the eye button and the hint "At least 6 characters."
+  6. A full-width, large main button "Create account".
+  7. A small centred link "Already have an account? **Log in**" (goes to `/login.html`); the bold part is `--teal-dark`.
+- **Photo:** imported so Vite copies it into the build. It is decorative, so it has an empty alt text; its height is limited so the form is not pushed far below the fold on a normal laptop screen.
 - **Entry animation (plain CSS):**
   - The photo slides down a little from above and fades in (about 0.8 s, soft "spring-like" ease-out).
-  - Then the title, the description, the form, the main button and the secondary link each fade in and slide up a short distance, one after the other, about 0.2 s apart.
+  - Then the eyebrow and title, the description, the form, the main button and the secondary link each fade in and slide up a short distance, one after the other, about 0.2 s apart.
   - The animation runs once when the page opens; it does not repeat while typing.
-  - With `prefers-reduced-motion`, everything is shown at once with no movement.
-- **Responsive:** on phones the card fills the screen width (like the mobile welcome screen in the reference); on bigger screens it stays a centred card (about 420–480 px wide) with rounded corners and a soft shadow.
-- The header ("← Back to home") and the small footer with the GitHub link stay on both pages.
+- **Responsive:** on phones the card fills the screen width; on bigger screens it stays a centred card (about 440 px wide) with rounded corners and a soft shadow.
+
+### Log in page — smoky background and glass form
+
+- **Background:** the whole page is dark navy (`--navy`), with soft clouds of smoke in `--teal` and `--aqua` that slowly drift and swirl. It is drawn on a `<canvas>` (a drawing area) with a small plain-JavaScript file. If the browser cannot draw it, the page shows a still navy-to-teal gradient instead.
+- **Glass card** in the centre of the screen: see-through navy glass with a thin light border, the smoke blurred behind it, rounded corners and a soft shadow. It contains, from top to bottom:
+  1. The eyebrow "Welcome back".
+  2. The title "Log in to **Aventra Go**" (light text, "Aventra Go" in `--aqua`) and the line "Log in to see your trips and bookings."
+  3. The **Demo admin account** box: Email `admin@aventrago.com`, Password `Admin123!`, restyled to fit the glass card.
+  4. The Email and Password fields with an icon at the start (envelope / lock) and the eye button on Password; light text on see-through fields.
+  5. A full-width "Log in" button (coral with navy text, as everywhere in the app).
+  6. "Don't have an account? **Sign up**" (goes to `/signup.html`).
+- All text on the dark background is light and easy to read; error messages use a light red that is readable on navy.
+- The header ("← Back to home") and the small footer with the GitHub link stay, but become see-through so the smoke shows behind them.
+- The card fades in and slides up a little when the page opens.
+
+### Both pages — behaviour stays the same as the `auth` spec
+
+- Wrong email or password shows the error message; sign up shows "Check your email to confirm your account" when email confirmation is on.
+- A successful log in or sign up goes to the home page; a logged-in user who opens these pages is sent to the home page.
+- The eye button shows and hides the password.
+- With `prefers-reduced-motion`: no entry animations, and the smoke is drawn once and stands still.
 
 ## Data
 
@@ -54,39 +76,42 @@ No new tables or columns. No migration is needed.
 
 ## Security rules
 
-- No change to security: this feature only changes HTML and CSS of the Log in and Sign up pages.
+- No change to security: this feature only changes HTML, CSS and a decorative background script on the Log in and Sign up pages.
 - The role is still never chosen by the user: the trigger `handle_new_user` always sets `customer`, and `prevent_role_change` blocks changes from the app. The new design must not add any field for role.
 - RLS on `profiles` stays: a user can read only their own profile.
+- The demo admin box shows a demo account on purpose (it already exists today). It only works because the admin role is set in the database; nothing in the frontend gives admin rights.
 - The frontend still uses only the Supabase anon key; no service_role key anywhere.
-- No new outside libraries (no React, framer-motion, Tailwind or shadcn) and no photos loaded from outside sites.
+- No new outside libraries (no React, framer-motion, Tailwind, shadcn or WebGL libraries) and no photos loaded from outside sites.
 
 ## Pages and UI
 
-- Changes `login.html` and `signup.html` (new card layout, photo, title with highlighted brand name, description, full-width button, secondary link).
-- Changes `css/style.css`: new styles for the welcome card (curved photo, centred text, staggered entry animation, reduced-motion rule). Uses the existing palette variables only (`--teal-dark` for the highlighted brand name "Aventra Go" in the title and for the bold part of the secondary link, navy text on the coral or teal button, `--navy` for the title). Keeps the Aventra Go fonts (Fraunces for headings, Inter for text) and logo.
-- `js/auth.js` keeps the same form ids, field names and message element, so the logic does not need to change (only small changes if the photo import needs it).
+- `signup.html`: new welcome card (curved photo, title with highlighted brand name, description, "Create account" button, link to Log in).
+- `login.html`: smoky canvas background, glass card with the demo admin box, fields with icons, "Log in" button, link to Sign up; see-through header and footer.
+- New `js/smokey-background.js`: draws the moving smoke on the canvas; still picture with `prefers-reduced-motion`; gradient fallback when drawing is not possible.
+- `css/style.css`: styles for the welcome card and for the smoky glass page. Uses the existing palette variables and the Aventra Go fonts (Fraunces for headings, Inter for text) and logo.
+- `js/auth.js` keeps the same form ids, field names and message element, so the logic does not change.
 - Logged-out user: sees both pages normally (these are the public pages). Logged-in user: is sent to the home page, as now.
-- Update CLAUDE.md (login.html and signup.html lines) to describe the new look.
+- Update CLAUDE.md (login.html, signup.html and the new script) to describe the new look.
 
 ## Acceptance criteria
 
-- [ ] Opening `/login.html` shows a card with a travel photo at the top with a curved bottom edge, a centred title with "Aventra Go" highlighted, a short description, the Email and Password fields, a full-width "Log in" button and "Don't have an account? Sign up".
-- [ ] Opening `/signup.html` shows the same look with Full name, Email and Password, a full-width "Create account" button and "Already have an account? Log in".
-- [ ] The secondary links go to the other page.
-- [ ] On page load the photo slides down and fades in, then the title, description, form, button and link appear one after another; with "reduce motion" turned on in the operating system, everything appears at once without movement.
+- [ ] `/signup.html` shows a card with the Santorini photo at the top with a curved bottom edge, "Welcome to Aventra Go" with "Aventra Go" in teal, the description, Full name, Email and Password, a full-width "Create account" button and "Already have an account? Log in".
+- [ ] On Sign up, the photo slides down and fades in, then the title, description, form, button and link appear one after another.
+- [ ] `/login.html` shows a dark page with slowly moving teal/aqua smoke and a glass card in the middle with "Welcome back", the demo admin box, Email and Password with icons, a full-width "Log in" button and "Don't have an account? Sign up".
+- [ ] All text on the Log in page is easy to read on the dark background, also where the smoke is brightest.
+- [ ] With "reduce motion" turned on in the operating system, nothing slides or fades on either page and the smoke stands still.
 - [ ] Sign up still works: a new account is created and the new row in `profiles` has role `customer`.
-- [ ] Log in still works for a customer and for the demo admin; a wrong password still shows the error message; the eye button still shows and hides the password.
+- [ ] Log in still works for a customer and for the demo admin (admin@aventrago.com / Admin123!); a wrong password still shows the error message; the eye button still shows and hides the password.
 - [ ] Security check: in the browser console, a logged-in customer runs an update of their own `profiles.role` to `admin` and it is refused (the role stays `customer`).
 - [ ] Security check: a logged-in customer can read only their own row in `profiles` from the browser console.
-- [ ] On a phone-sized screen the card fills the width and nothing overflows; on a laptop the whole form and button are visible without scrolling far.
-- [ ] The palette colors, the Aventra Go fonts and logo are kept; text is readable on every background (navy text on light colors).
-- [ ] `npm run build` succeeds and the photos are in the build.
+- [ ] On a phone-sized screen both cards fit the width and nothing overflows; on a laptop the whole form and button are visible without scrolling far.
+- [ ] `npm run build` succeeds and the Santorini photo is in the build.
 - [ ] Works on the live Vercel link, and refreshing `/login.html` or `/signup.html` does not return a 404.
 
 ## Out of scope
 
-- A separate onboarding/welcome page before the home page (decided: the look goes on the existing Log in and Sign up pages).
-- Social login (Google, Apple), "Forgot password" and password reset.
+- A separate onboarding/welcome page before the home page.
+- Social login (Google, Apple), "Remember me", "Forgot password" and password reset.
 - Changes to the home page, the booking form, My bookings or the admin pages.
 - Any change to the database, RLS policies or triggers.
 
@@ -94,7 +119,7 @@ No new tables or columns. No migration is needed.
 
 All answered:
 
-- Where the look goes: on the existing Log in and Sign up pages, not a new welcome page (one click less before logging in; the "Book" buttons already lead to `login.html`).
-- Main button on Sign up: "Create account" (it says what the button does; the Log in button stays "Log in").
-- Photos: `image/im01.jpeg` (Santorini) on Sign up, `image/im05.jpeg` (Marrakech at sunset) on Log in; both are wide, so they crop well into the curved top.
-- Highlight color for "Aventra Go" in the title: `--teal-dark`, so it does not compete with the coral main button.
+- Where the welcome look goes: on the Sign up page. The Log in page gets the smoky background and glass form instead.
+- Main button on Sign up: "Create account" (it says what the button does); on Log in it stays "Log in".
+- Photo on Sign up: `image/im01.jpeg` (Santorini); it is wide, so it crops well into the curved top.
+- Highlight color for "Aventra Go" in the Sign up title: `--teal-dark`, so it does not compete with the coral main button. On the dark Log in page it is `--aqua`.
