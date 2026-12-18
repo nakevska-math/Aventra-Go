@@ -1156,3 +1156,122 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .latest-table td:last-child { padding: 0; text-align: left; }
   .latest-table .is-number { text-align: left; }
 }
+
+/* =========================================
+   Admin dashboard: modern look and motion
+   (only design and motion; the numbers come from js/admin-dashboard.js)
+   With prefers-reduced-motion the global rule above turns every
+   animation off, and js/admin-dashboard.js shows the final numbers at once.
+   ========================================= */
+
+/* Greeting and today's date */
+.dash-hello { margin-bottom: 1.75rem; }
+.dash-hello .eyebrow { color: var(--coral-text); } /* darker orange: easy to read on the sand background */
+.dash-greeting { margin: 0; }
+.dash-date { margin: 0.35rem 0 0; color: var(--muted); }
+.dash-date:has(time:empty) { display: none; } /* no date yet (not an admin) */
+
+/* Cards fade in and slide up one after another (80ms apart).
+   "backwards" keeps them hidden before their turn but frees "transform"
+   afterwards, so the hover lift below still works. */
+.dash-item {
+  animation: dash-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+@keyframes dash-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Lift with a bigger shadow on hover */
+.stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.dash-panel:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+/* KPI cards: icon in a soft circle, big bold number */
+.stat-icon { width: 48px; height: 48px; border-radius: 50%; }
+.stat-value { font-weight: 700; font-size: 2.4rem; min-height: 2.75rem; }
+.count-up { font-variant-numeric: tabular-nums; } /* digits keep the same width while counting */
+
+/* Skeleton placeholders (grey shimmer) while the data loads */
+.skeleton {
+  display: block;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--line) 25%, var(--sand) 50%, var(--line) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+.skeleton--value { width: 60%; height: 2.4rem; margin: 0.15rem 0 0.2rem; }
+.skeleton-lines { display: grid; gap: 1rem; flex: 1; min-width: 180px; }
+.skeleton--line { height: 0.9rem; }
+.skeleton--line:nth-child(2) { width: 80%; }
+.skeleton--line:nth-child(3) { width: 65%; }
+.skeleton--bar { height: 1.1rem; }
+.skeleton--bar:nth-child(2) { width: 85%; }
+.skeleton--bar:nth-child(3) { width: 65%; }
+.skeleton--bar:nth-child(4) { width: 45%; }
+.skeleton--row { height: 2.4rem; }
+.skeleton-donut { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.skeleton--ring {
+  flex-shrink: 0;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  /* a grey ring: the middle is cut out */
+  -webkit-mask: radial-gradient(circle, transparent 60px, #000 61px);
+  mask: radial-gradient(circle, transparent 60px, #000 61px);
+}
+
+/* Donut: the ring draws itself in a circle from 0 to its value.
+   --sweep is a registered property, so the browser can animate it. */
+@property --sweep {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+.donut-ring { position: relative; flex-shrink: 0; width: 170px; height: 170px; border-radius: 50%; }
+.donut-ring .donut { position: absolute; inset: 0; width: auto; height: auto; }
+.donut--draw {
+  -webkit-mask: conic-gradient(#000 var(--sweep), transparent 0);
+  mask: conic-gradient(#000 var(--sweep), transparent 0);
+  animation: donut-draw 1.1s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+@keyframes donut-draw {
+  from { --sweep: 0%; }
+  to { --sweep: 100%; }
+}
+/* Thin edges round the ring, so the light yellow Pending slice is easy to see on white */
+.donut-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(15, 42, 61, 0.14);
+  pointer-events: none;
+}
+.donut-ring .donut-center { box-shadow: 0 0 0 1px rgba(15, 42, 61, 0.14); }
+
+/* Status colors on the dashboard: Pending yellow, Confirmed teal (the palette's green), Cancelled red */
+.dashboard .status-badge--pending { background: var(--sun); color: var(--navy); }
+.dashboard .legend-dot--pending { background: var(--sun); box-shadow: inset 0 0 0 1px rgba(15, 42, 61, 0.25); }
+
+/* Bars grow from left to right, one after another */
+.bar-track { height: 14px; }
+.bar-fill {
+  transform-origin: left center;
+  animation: bar-grow 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(250ms + var(--row, 0) * 70ms);
+}
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 600px) {
+  .stat-value { font-size: 2rem; min-height: 2.3rem; }
+  .skeleton-donut { justify-content: center; }
+}

@@ -31,8 +31,12 @@
 
   <main class="bookings-main">
     <div class="container dashboard-container">
-      <p class="eyebrow">Aventra Go team</p>
-      <h1 class="auth-title">Overview</h1>
+      <!-- Greeting: js/admin-dashboard.js writes the admin's first name and today's date -->
+      <div class="dash-hello">
+        <p class="eyebrow">Aventra Go team</p>
+        <h1 class="auth-title dash-greeting" id="dash-greeting">Overview</h1>
+        <p class="dash-date"><time id="dash-date"></time></p>
+      </div>
 
       <!-- Shown only to admins (js/admin-dashboard.js) -->
       <nav class="admin-tabs" id="admin-tabs" aria-label="Admin sections" hidden>
@@ -41,32 +45,35 @@
       </nav>
 
       <p class="auth-message auth-message--error" id="dashboard-message" role="status" hidden></p>
-      <div class="tour-status" id="dashboard-status" role="status">Loading…</div>
+      <div class="tour-status" id="dashboard-status" role="status" hidden></div>
+      <!-- Said by screen readers only: the grey skeleton boxes are hidden from them -->
+      <p class="visually-hidden" id="dashboard-live" role="status">Loading the dashboard…</p>
 
-      <div class="dashboard" id="dashboard" hidden>
+      <!-- Visible from the start with skeleton placeholders; hidden again if the user is not an admin -->
+      <div class="dashboard" id="dashboard" aria-busy="true">
         <!-- Number cards (see .claude/skills/new-dashboard-card/SKILL.md) -->
         <div class="stat-grid">
-          <article class="stat-card" id="card-revenue">
+          <article class="stat-card dash-item" id="card-revenue" style="--i: 0">
             <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6.5A6 6 0 1 0 17 17.5"/><path d="M4 10.5h9M4 13.5h9"/></svg></span>
-            <p class="stat-value" data-value>…</p>
+            <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
             <p class="stat-label">Revenue</p>
             <p class="stat-note">From Confirmed bookings</p>
           </article>
-          <article class="stat-card" id="card-active">
+          <article class="stat-card dash-item" id="card-active" style="--i: 1">
             <span class="stat-icon stat-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span>
-            <p class="stat-value" data-value>…</p>
+            <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
             <p class="stat-label">Active bookings</p>
             <p class="stat-note">Pending + Confirmed</p>
           </article>
-          <article class="stat-card" id="card-travelers">
+          <article class="stat-card dash-item" id="card-travelers" style="--i: 2">
             <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span>
-            <p class="stat-value" data-value>…</p>
+            <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
             <p class="stat-label">Travelers</p>
             <p class="stat-note">In active bookings</p>
           </article>
-          <article class="stat-card" id="card-tours">
+          <article class="stat-card dash-item" id="card-tours" style="--i: 3">
             <span class="stat-icon stat-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
-            <p class="stat-value" data-value>…</p>
+            <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
             <p class="stat-label">Tours</p>
             <p class="stat-note">In the catalogue</p>
           </article>
@@ -74,21 +81,32 @@
 
         <!-- Statistics sections -->
         <div class="dash-grid">
-          <section class="dash-panel" id="panel-status" aria-labelledby="panel-status-title">
+          <section class="dash-panel dash-item" id="panel-status" style="--i: 4" aria-labelledby="panel-status-title">
             <h2 class="dash-title" id="panel-status-title">Bookings per status</h2>
-            <div data-body><p class="dash-empty">Loading…</p></div>
+            <div data-body>
+              <div class="skeleton-donut" aria-hidden="true">
+                <span class="skeleton skeleton--ring"></span>
+                <span class="skeleton-lines"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line"></span></span>
+              </div>
+            </div>
           </section>
-          <section class="dash-panel" id="panel-destinations" aria-labelledby="panel-destinations-title">
+          <section class="dash-panel dash-item" id="panel-destinations" style="--i: 5" aria-labelledby="panel-destinations-title">
             <h2 class="dash-title" id="panel-destinations-title">Travelers per destination</h2>
-            <div data-body><p class="dash-empty">Loading…</p></div>
+            <div data-body>
+              <div class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span></div>
+            </div>
           </section>
-          <section class="dash-panel dash-panel--wide" id="panel-tours" aria-labelledby="panel-tours-title">
+          <section class="dash-panel dash-panel--wide dash-item" id="panel-tours" style="--i: 6" aria-labelledby="panel-tours-title">
             <h2 class="dash-title" id="panel-tours-title">Most booked tours</h2>
-            <div data-body><p class="dash-empty">Loading…</p></div>
+            <div data-body>
+              <div class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span></div>
+            </div>
           </section>
-          <section class="dash-panel dash-panel--wide" id="panel-latest" aria-labelledby="panel-latest-title">
+          <section class="dash-panel dash-panel--wide dash-item" id="panel-latest" style="--i: 7" aria-labelledby="panel-latest-title">
             <h2 class="dash-title" id="panel-latest-title">Latest 5 bookings</h2>
-            <div data-body><p class="dash-empty">Loading…</p></div>
+            <div data-body>
+              <div class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span></div>
+            </div>
           </section>
         </div>
       </div>
