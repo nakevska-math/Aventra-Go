@@ -1,8 +1,8 @@
 /* =========================================
    Aventra Go — Admin dashboard (Overview tab)
    Shows the agency's key numbers to an admin: 4 number cards and
-   4 sections: a CSS donut chart (bookings per status), CSS bars
-   (travelers per destination, most booked tours) and a table
+   4 sections: CSS donut charts (bookings per status, travelers per
+   destination), CSS bars (most booked tours) and a table
    (latest 5 bookings). It only reads data.
 
    Rules used for the numbers (spec/admin-dashboard.md):
@@ -133,7 +133,7 @@ function emptyText(text) {
 
 /**
  * A list of rows with a CSS bar each.
- * rows: [{ label (string or element), value (number), valueText, note }]
+ * rows: [{ label (string or element), value (number), valueText, note, color }]
  * The longest bar is the largest value in this list; 0 has no bar.
  */
 function barList(rows) {
@@ -152,6 +152,7 @@ function barList(rows) {
     track.setAttribute("aria-hidden", "true"); // the number next to it says the same
     const fill = el("span", "bar-fill");
     fill.style.width = max > 0 ? `${(row.value / max) * 100}%` : "0%";
+    if (row.color) fill.style.background = row.color;
     track.append(fill);
 
     item.append(label, track, el("span", "bar-value", row.valueText ?? row.value.toLocaleString("en-IE")));
@@ -180,73 +181,99 @@ function renderActive(bookings) {
   setCard("card-travelers", travelers);
 }
 
-/* Section: Bookings per status, a donut chart made with CSS conic-gradient
-   (no chart library). Always all three statuses, also 0. */
-const STATUS_COLORS = {
-  Pending: "var(--sun)", // yellow, same as the Pending badge on this page
-  Confirmed: "var(--teal)",
-  Cancelled: "var(--error)",
-};
+/**
+ * A donut (pie) chart made with CSS conic-gradient (no chart library).
+ * rows: [{ label, value, color }]; every row gets a slice and a legend line
+ * with its count and percentage. The class "donut--draw" makes CSS sweep the
+ * ring in from 0 to 360 degrees; the total in the middle counts up.
+ * word: "booking" / "traveler" (for the middle and for screen readers).
+ */
+function donutChart(rows, word, emptyLabel) {
+  const total = rows.reduce((sum, r) => sum + r.value, 0);
+  const percent = (value) => (total > 0 ? Math.round((value / total) * 100) : 0);
 
-function renderPerStatus(bookings) {
-  const rows = STATUSES.map((status) => ({
-    status,
-    count: bookings.filter((b) => b.status === status).length,
-  }));
-  const total = rows.reduce((sum, r) => sum + r.count, 0);
-  const percent = (count) => (total > 0 ? Math.round((count / total) * 100) : 0);
-
-  // The ring: each status gets a slice from "start%" to "end%" of the circle.
-  // The class "donut--draw" makes CSS sweep it in from 0 to 360 degrees.
+  // The ring: each row gets a slice from "start%" to "end%" of the circle
   const donut = el("div", "donut donut--draw");
   if (total > 0) {
     let start = 0;
     const slices = rows.map((r) => {
-      const end = start + (r.count / total) * 100;
-      const slice = `${STATUS_COLORS[r.status]} ${start}% ${end}%`;
+      const end = start + (r.value / total) * 100;
+      const slice = `${r.color} ${start}% ${end}%`;
       start = end;
       return slice;
     });
     donut.style.background = `conic-gradient(${slices.join(", ")})`;
   } else {
-    donut.classList.add("donut--empty"); // grey ring when there are no bookings
+    donut.classList.add("donut--empty"); // grey ring when there is no data
   }
   // Screen readers hear the numbers instead of seeing the colors
   donut.setAttribute("role", "img");
   donut.setAttribute(
     "aria-label",
     total > 0
-      ? `${plural(total, "booking")}: ` + rows.map((r) => `${r.status} ${r.count} (${percent(r.count)}%)`).join(", ")
-      : "No bookings yet"
+      ? `${plural(total, word)}: ` + rows.map((r) => `${r.label} ${r.value} (${percent(r.value)}%)`).join(", ")
+      : emptyLabel
   );
   const center = el("div", "donut-center");
   center.setAttribute("aria-hidden", "true");
   const totalEl = el("span", "donut-total count-up");
   countUp(totalEl, total, countFormat);
-  center.append(totalEl, el("span", "donut-caption", total === 1 ? "booking" : "bookings"));
+  center.append(totalEl, el("span", "donut-caption", total === 1 ? word : `${word}s`));
   // The ring and the white centre are siblings, so only the ring sweeps in
   const ring = el("div", "donut-ring");
   ring.append(donut, center);
 
-  // The legend: color dot, status, count and percentage
+  // The legend: color dot, name, count and percentage
   const legend = el("ul", "donut-legend");
   rows.forEach((r) => {
     const item = el("li", "legend-row");
+    const dot = el("span", "legend-dot");
+    dot.style.background = r.color;
     item.append(
-      el("span", `legend-dot legend-dot--${r.status.toLowerCase()}`),
-      el("span", "legend-name", r.status),
-      el("span", "legend-count", r.count.toLocaleString("en-IE")),
-      el("span", "legend-percent", `${percent(r.count)}%`)
+      dot,
+      el("span", "legend-name", r.label),
+      el("span", "legend-count", r.value.toLocaleString("en-IE")),
+      el("span", "legend-percent", `${percent(r.value)}%`)
     );
     legend.append(item);
   });
 
   const chart = el("div", "donut-chart");
   chart.append(ring, legend);
-  setPanel("panel-status", chart);
+  return chart;
 }
 
-/* Section: Travelers per destination (active bookings only) */
+/* Colors for the destination slices and the tour bars, all from the
+   Aventra Go palette. More rows than colors -> the list starts again. */
+const CHART_COLORS = [
+  "var(--teal)",
+  "var(--coral)",
+  "var(--salmon)",
+  "var(--sun-dark)",
+  "var(--navy)",
+  "var(--teal-dark)",
+  "var(--rose)",
+  "var(--aqua)",
+];
+const chartColor = (index) => CHART_COLORS[index % CHART_COLORS.length];
+
+/* Section: Bookings per status. Always all three statuses, also 0. */
+const STATUS_COLORS = {
+  Pending: "var(--sun-dark)", // strong yellow (the Pending badge uses the light --sun)
+  Confirmed: "var(--teal)",
+  Cancelled: "var(--error)",
+};
+
+function renderPerStatus(bookings) {
+  const rows = STATUSES.map((status) => ({
+    label: status,
+    value: bookings.filter((b) => b.status === status).length,
+    color: STATUS_COLORS[status],
+  }));
+  setPanel("panel-status", donutChart(rows, "booking", "No bookings yet"));
+}
+
+/* Section: Travelers per destination (active bookings only), a pie chart */
 function renderPerDestination(bookings) {
   const groups = new Map(); // destination_id (or "other") -> { label, value }
   bookings
@@ -263,7 +290,9 @@ function renderPerDestination(bookings) {
     .filter((g) => g.value > 0)
     .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
 
-  setPanel("panel-destinations", rows.length ? barList(rows) : emptyText("No travelers yet."));
+  // A pie chart: every destination is a slice with its own color
+  rows.forEach((row, index) => (row.color = chartColor(index)));
+  setPanel("panel-destinations", rows.length ? donutChart(rows, "traveler", "No travelers yet") : emptyText("No travelers yet."));
 }
 
 /* Section: Most booked tours (top 5 by active bookings) */
@@ -282,7 +311,8 @@ function renderTopTours(bookings) {
     .sort((a, b) => b.count - a.count || b.travelers - a.travelers || a.title.localeCompare(b.title))
     .slice(0, 5);
 
-  const rows = top.map((t) => ({
+  const rows = top.map((t, index) => ({
+    color: chartColor(index), // every tour has its own bar color
     label: t.title,
     note: plural(t.travelers, "traveler"),
     value: t.count,

@@ -10,6 +10,7 @@
   --teal: #26CCC2;        /* main teal: fills, borders, charts */
   --teal-dark: #0e7d76;   /* darker teal for text on white (easy to read) */
   --sun: #FFF57E;         /* yellow: highlights on dark backgrounds */
+  --sun-dark: #F2C200;    /* strong yellow: chart slices (the light --sun is too pale on white) */
   --coral: #FFB76C;       /* orange: main buttons */
   --coral-dark: #f59e42;  /* button hover */
   --coral-light: #fff0dd; /* very light orange: badges and icon backgrounds */
@@ -1087,9 +1088,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .donut-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; flex: 1; min-width: 180px; }
 .legend-row { display: grid; grid-template-columns: auto 1fr auto 3.2rem; align-items: center; gap: 0.75rem; }
 .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
-.legend-dot--pending { background: var(--coral); }
-.legend-dot--confirmed { background: var(--teal); }
-.legend-dot--cancelled { background: var(--error); }
 .legend-name { font-weight: 500; color: var(--ink); }
 .legend-count { font-weight: 600; color: var(--navy); }
 .legend-percent { text-align: right; font-size: 0.9rem; color: var(--muted); }
@@ -1101,7 +1099,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .bar-note { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
 .bar-track { height: 12px; background: var(--sand); border-radius: 999px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
-#panel-tours .bar-fill { background: var(--coral); }
 .bar-value { min-width: 2.5rem; text-align: right; font-weight: 600; color: var(--navy); }
 
 /* Latest 5 bookings table */
@@ -1244,20 +1241,11 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   from { --sweep: 0%; }
   to { --sweep: 100%; }
 }
-/* Thin edges round the ring, so the light yellow Pending slice is easy to see on white */
-.donut-ring::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(15, 42, 61, 0.14);
-  pointer-events: none;
-}
-.donut-ring .donut-center { box-shadow: 0 0 0 1px rgba(15, 42, 61, 0.14); }
 
-/* Status colors on the dashboard: Pending yellow, Confirmed teal (the palette's green), Cancelled red */
+/* Status colors on the dashboard: Pending yellow, Confirmed teal (the palette's green), Cancelled red.
+   The badge uses the light --sun with navy text; the donut slice uses the stronger --sun-dark. */
 .dashboard .status-badge--pending { background: var(--sun); color: var(--navy); }
-.dashboard .legend-dot--pending { background: var(--sun); box-shadow: inset 0 0 0 1px rgba(15, 42, 61, 0.25); }
+.legend-dot { flex-shrink: 0; }
 
 /* Bars grow from left to right, one after another */
 .bar-track { height: 14px; }
