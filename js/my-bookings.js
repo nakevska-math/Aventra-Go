@@ -76,7 +76,7 @@ function showStatus(text, withLink = false) {
   statusEl.replaceChildren(el("p", null, text));
   if (withLink) {
     const link = el("a", "btn btn-small", "Browse tours");
-    link.href = "/#tours";
+    link.href = "/#destinations";
     statusEl.append(link);
   }
   statusEl.hidden = false;

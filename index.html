@@ -22,50 +22,34 @@
         Aventra<span>Go</span>
       </a>
 
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav">
-        <a href="#destinations">Destinations</a>
-        <a href="#tours">Tours</a>
-        <a href="#why">Why us</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#book" class="btn btn-small">Book a trip</a>
+      <div class="header-actions">
         <!-- Filled by js/auth.js: "Log in / Sign up" or the user's name + "Log out" -->
         <div class="auth-area" id="auth-area" aria-live="polite"></div>
-      </nav>
+
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <!-- Hamburger menu: opened and closed by js/main.js -->
+        <nav class="site-nav" id="site-nav" aria-label="Main menu">
+          <a href="#destinations">Destinations</a>
+          <a href="#why">Why us</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#book" class="btn btn-small">Book a trip</a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- ===== Hero ===== -->
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
+      <!-- Curved image carousel: js/hero-reel.js fills this with the photo tiles -->
+      <div class="hero-reel" aria-hidden="true"></div>
       <div class="container hero-content">
         <p class="eyebrow">Tailor-made journeys since 2012</p>
         <h1>Go further.<br />Travel <em>better.</em></h1>
         <p class="lead">From sun-soaked islands to mountain trails, Aventra Go plans the trip and handles the details so you can enjoy the journey.</p>
-
-        <form class="quick-search" id="quick-search" aria-label="Quick trip search">
-          <label>
-            <span>Where to?</span>
-            <select id="qs-destination">
-              <option value="">Any destination</option>
-              <option>Santorini, Greece</option>
-              <option>Kyoto, Japan</option>
-              <option>Bali, Indonesia</option>
-              <option>Swiss Alps, Switzerland</option>
-              <option>Marrakech, Morocco</option>
-              <option>Patagonia, Argentina</option>
-            </select>
-          </label>
-          <label>
-            <span>Travelers</span>
-            <input type="number" id="qs-travelers" min="1" max="20" value="2" />
-          </label>
-          <button type="submit" class="btn">Plan my trip</button>
-        </form>
 
         <ul class="hero-stats">
           <li><strong>12k+</strong> happy travelers</li>
@@ -76,45 +60,11 @@
     </section>
 
     <!-- ===== Destinations ===== -->
-    <section class="section" id="destinations">
+    <section class="section" id="destinations" aria-label="Destinations">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Popular right now</p>
-          <h2>Featured destinations</h2>
-          <p>Places our travelers keep coming back to. Each trip can be adjusted to your dates, budget and pace.</p>
-        </div>
-
-        <!-- Filled by js/destinations.js with one card per destination from the database -->
-        <div class="dest-deck-wrap">
-          <div class="dest-deck" id="dest-deck" hidden tabindex="0" role="region" aria-roledescription="card deck" aria-label="Destinations. Use the left and right arrow keys to browse, Enter to see tours."></div>
-          <div class="tour-status" id="dest-status" role="status">Loading destinations…</div>
-          <p class="visually-hidden" id="dest-live" aria-live="polite"></p>
-          <div class="review-controls" id="dest-controls" hidden>
-            <button class="round-btn" id="dest-prev" type="button" aria-label="Previous destination">←</button>
-            <div class="dots" id="dest-dots"></div>
-            <button class="round-btn" id="dest-next" type="button" aria-label="Next destination">→</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Tours ===== -->
-    <section class="section section-alt" id="tours">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Ready to book</p>
-          <h2>Our tours</h2>
-          <p>Upcoming trips with fixed dates and prices. Choose a destination to see only its tours.</p>
-        </div>
-
-        <!-- Filled by js/tours.js with "All" + one chip per destination -->
-        <div class="filter-bar" id="tour-filter" role="group" aria-label="Filter tours by destination"></div>
-
-        <p class="tour-count" id="tour-count" aria-live="polite"></p>
-        <div class="tour-status" id="tour-status" role="status">Loading tours…</div>
-
-        <!-- Filled by js/tours.js with one card per tour from the database -->
-        <div class="tour-grid" id="tour-grid"></div>
+        <!-- Filled by js/destinations.js: one flip card per destination, with its tours on the back -->
+        <div class="dest-grid" id="dest-grid"></div>
+        <div class="tour-status" id="dest-status" role="status">Loading destinations…</div>
       </div>
     </section>
 
@@ -182,72 +132,93 @@
 
     <!-- ===== Booking form ===== -->
     <section class="section booking" id="book">
-      <div class="container booking-grid">
-        <div class="booking-info">
+      <div class="container booking-wrap">
+        <header class="booking-head">
           <p class="eyebrow">Book your trip</p>
-          <h2>Tell us where you'd like to go</h2>
-          <p>Fill in the form and a travel designer will get back to you within 24 hours with a personal offer. No payment is needed now.</p>
-          <ul class="contact-list">
-            <li><span aria-hidden="true">📞</span> +389 2 123 4567</li>
-            <li><span aria-hidden="true">✉️</span> hello@aventrago.com</li>
-            <li><span aria-hidden="true">📍</span> Main Street 12, Skopje</li>
-            <li><span aria-hidden="true">🕘</span> Mon–Sat, 9:00–19:00</li>
-          </ul>
-        </div>
+          <h2>Book your next trip</h2>
+          <p class="booking-lead">Choose a tour, tell us how many people are travelling and leave your phone number. A travel designer will call you within 24 hours. No payment is needed now.</p>
+        </header>
 
         <form class="booking-form" id="booking-form" novalidate>
-          <!-- Shown by js/booking.js when nobody is logged in -->
+          <!-- Shown by js/booking.js when nobody is logged in (the fields are then hidden by CSS) -->
           <div class="booking-login" id="booking-login" hidden>
-            <p>Please log in to book a trip.</p>
-            <a href="/login.html" class="btn btn-small">Log in</a>
-            <a href="/signup.html" class="btn btn-small btn-ghost">Sign up</a>
+            <span class="booking-login-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </span>
+            <h3>Please log in to book a trip</h3>
+            <p>Create a free account or log in to choose your tour and book.</p>
+            <div class="booking-login-actions">
+              <a href="/login.html" class="btn">Log in</a>
+              <a href="/signup.html" class="btn btn-ghost">Sign up</a>
+            </div>
           </div>
 
           <!-- disabled until js/booking.js knows the user is logged in and the tours are loaded -->
           <fieldset class="booking-fields" id="booking-fields" disabled>
+            <legend class="sr-only">Booking details</legend>
+            <p class="required-note"><span class="req" aria-hidden="true">*</span> required</p>
+
             <div class="field">
-              <label for="tour">Tour *</label>
+              <label for="tour">Tour <span class="req" aria-hidden="true">*</span></label>
               <select id="tour" name="tour" required>
                 <option value="">Loading tours…</option>
               </select>
-              <small class="error"></small>
+              <small class="error" role="alert"></small>
             </div>
 
             <div class="form-row">
               <div class="field">
-                <label for="travelers">Travelers *</label>
-                <input type="number" id="travelers" name="travelers" min="1" max="20" step="1" value="1" required />
-                <small class="error"></small>
+                <label for="travelers">Travelers <span class="req" aria-hidden="true">*</span></label>
+                <input type="number" id="travelers" name="travelers" min="1" max="20" step="1" value="1" required aria-describedby="travelers-help" />
+                <small class="field-help" id="travelers-help">From 1 to 20 people.</small>
+                <small class="error" role="alert"></small>
               </div>
               <div class="field">
-                <label for="phone">Phone *</label>
-                <input type="tel" id="phone" name="phone" placeholder="+389 70 000 000" autocomplete="off" required />
-                <small class="error"></small>
+                <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+389 70 000 000" autocomplete="off" required aria-describedby="phone-help" />
+                <small class="field-help" id="phone-help">We will call you only about this trip.</small>
+                <small class="error" role="alert"></small>
               </div>
             </div>
 
             <div class="field">
               <label for="note">Note</label>
-              <textarea id="note" name="note" rows="4" placeholder="Special occasions, dietary needs, room wishes..."></textarea>
-              <small class="error"></small>
+              <textarea id="note" name="note" rows="4" placeholder="Special occasions, dietary needs, room wishes..." aria-describedby="note-help"></textarea>
+              <small class="field-help" id="note-help">Optional</small>
+              <small class="error" role="alert"></small>
             </div>
 
-            <p class="price-summary" id="price-summary" aria-live="polite" hidden></p>
+            <!-- Filled by js/booking.js when a tour is chosen -->
+            <div class="price-summary" id="price-summary" aria-live="polite" hidden>
+              <p class="price-summary-title">Your trip</p>
+              <dl>
+                <div><dt>Tour</dt><dd id="summary-tour"></dd></div>
+                <div><dt>Dates</dt><dd id="summary-dates"></dd></div>
+                <div><dt>Travelers</dt><dd id="summary-travelers"></dd></div>
+              </dl>
+              <p class="price-summary-total"><span>Total</span> <strong id="summary-total"></strong></p>
+            </div>
 
-            <label class="checkbox">
-              <input type="checkbox" id="terms" name="terms" required />
-              <span>I agree to be contacted by Aventra Go about this booking. *</span>
-            </label>
-            <small class="error" id="terms-error"></small>
+            <div class="consent">
+              <label class="checkbox">
+                <input type="checkbox" id="terms" name="terms" required />
+                <span>I agree to be contacted by Aventra Go about this booking. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <small class="error" id="terms-error" role="alert"></small>
+            </div>
 
             <p class="auth-message auth-message--error" id="booking-message" role="alert" hidden></p>
 
-            <button type="submit" class="btn btn-block" id="booking-submit">Send booking</button>
-            <p class="form-note">Fields marked * are required. No payment is needed now.</p>
+            <button type="submit" class="btn btn-block btn-book" id="booking-submit" aria-describedby="submit-hint">Book this trip</button>
+            <p class="submit-hint" id="submit-hint" hidden></p>
+            <p class="form-note">No payment is needed now.</p>
           </fieldset>
 
           <div class="form-success" id="form-success" role="status" hidden>
-            <h3>Thank you! 🎉</h3>
+            <span class="form-success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </span>
+            <h3>Your booking is saved!</h3>
             <p id="success-text"></p>
             <div class="form-success-actions">
               <a href="/my-bookings.html" class="btn">See my bookings</a>
@@ -255,6 +226,13 @@
             </div>
           </div>
         </form>
+
+        <ul class="contact-list" aria-label="Contact us">
+          <li><span aria-hidden="true">📞</span> +389 2 123 4567</li>
+          <li><span aria-hidden="true">✉️</span> hello@aventrago.com</li>
+          <li><span aria-hidden="true">📍</span> Main Street 12, Skopje</li>
+          <li><span aria-hidden="true">🕘</span> Mon–Sat, 9:00–19:00</li>
+        </ul>
       </div>
     </section>
   </main>
@@ -269,7 +247,6 @@
       <div>
         <h4>Explore</h4>
         <a href="#destinations">Destinations</a>
-        <a href="#tours">Tours</a>
         <a href="#why">Why us</a>
         <a href="#book">Book a trip</a>
       </div>
@@ -295,11 +272,9 @@
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/hero-reel.js"></script>
   <script type="module" src="/js/auth.js"></script>
-  <script type="module" src="/js/tours.js"></script>
   <script type="module" src="/js/destinations.js"></script>
   <script type="module" src="/js/booking.js"></script>
 </body>

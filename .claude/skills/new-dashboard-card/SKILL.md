@@ -43,9 +43,9 @@ Always handle `error` (show a friendly message on the card, e.g. "Could not load
 ## Step 3. The card in the Aventra Go design
 HTML (inside `.stat-grid` in admin-dashboard.html): a small icon, the big number, a short label and a note.
 ```html
-<article class="stat-card" id="card-<name>">
+<article class="stat-card dash-item" id="card-<name>" style="--i: <next number>">
   <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- simple line icon --></svg></span>
-  <p class="stat-value" data-value>…</p>
+  <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
   <p class="stat-label">Revenue</p>
   <p class="stat-note">From Confirmed bookings</p>
 </article>
@@ -54,6 +54,8 @@ HTML (inside `.stat-grid` in admin-dashboard.html): a small icon, the big number
 - For grouped data (per status, per destination) do not squeeze a list into a card: add a `.dash-panel` section instead. Statuses use the CSS donut (`renderPerStatus`, conic-gradient with `--coral` / `--teal` / `--error`, legend with count and %); other groups use `barList()` (horizontal CSS bars). No chart library.
 
 CSS already exists in css/style.css under "Admin dashboard" (only existing variables): cards and panels are white, `border-radius: var(--radius-xl)` (24px), `box-shadow: var(--shadow-soft)`, generous padding, on a `--sand` page background. Reuse these classes; do not add new colors or fonts.
+- `--i` is the card's place in the fade-in order (80ms apart); give the new card the next number and move the panels after it up by one.
+- Show the number with `setCard(id, value, format)` and pass a number, not text: it puts the real value in a visually hidden span for screen readers and counts up the visible copy (`countFormat` for counts, `moneyFormat` for €). Use `setCardText(id, "Could not load")` for errors.
 - Formatting: money with `Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" })` like js/admin-bookings.js; numbers with `toLocaleString`.
 - Set text with `textContent`, never `innerHTML`.
 - No new colors, fonts or logo changes. Check it on mobile (one column).

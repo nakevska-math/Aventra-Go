@@ -23,6 +23,11 @@ const noteInput = $("#note");
 const terms = $("#terms");
 const termsError = $("#terms-error");
 const summary = $("#price-summary");
+const summaryTour = $("#summary-tour");
+const summaryDates = $("#summary-dates");
+const summaryTravelers = $("#summary-travelers");
+const summaryTotal = $("#summary-total");
+const submitHint = $("#submit-hint");
 const message = $("#booking-message");
 const submitBtn = $("#booking-submit");
 const success = $("#form-success");
@@ -52,6 +57,15 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "sh
 function formatDate(value) {
   if (!value) return "Flexible dates";
   return dateFormat.format(new Date(`${value}T00:00:00`)); // local date, so the day does not shift
+}
+
+// The tours table has start_date and days, but no end date: end = start + days - 1
+function formatDates(tour) {
+  if (!tour.start_date) return "Flexible dates";
+  if (!tour.days || tour.days <= 1) return formatDate(tour.start_date);
+  const end = new Date(`${tour.start_date}T00:00:00`);
+  end.setDate(end.getDate() + tour.days - 1);
+  return `${formatDate(tour.start_date)} – ${dateFormat.format(end)} (${tour.days} days)`;
 }
 
 function destinationLabel(dest) {
@@ -95,6 +109,17 @@ function updateFormState() {
   // fieldset.disabled turns off every field and the button inside it
   fields.disabled = !user || !toursLoaded || toursFailed;
   if (toursFailed) showMessage("Could not load tours. Please try again.");
+  updateSubmitHint();
+}
+
+// Short reason under the button while it is greyed out
+function updateSubmitHint() {
+  let text = "";
+  if (saving) text = "Sending your booking, please wait…";
+  else if (toursFailed) text = "The button is off because the tours could not be loaded. Please refresh the page.";
+  else if (user && !toursLoaded) text = "The button turns on as soon as the tours are loaded.";
+  submitHint.textContent = text;
+  submitHint.hidden = !text;
 }
 
 /* ---------- Tour dropdown ---------- */
@@ -119,13 +144,16 @@ function updateSummary() {
     return;
   }
   const people = Number.isInteger(travelers) && travelers >= 1 ? travelers : 1;
-  summary.textContent =
-    `${priceFormat.format(tour.price)} per person × ${people} ${people === 1 ? "traveler" : "travelers"} = ` +
-    `${priceFormat.format(tour.price * people)}`;
+  // textContent: text from the database is never read as HTML
+  summaryTour.textContent = `${tour.title} — ${destinationLabel(tour.destination)}`;
+  summaryDates.textContent = formatDates(tour);
+  summaryTravelers.textContent =
+    `${people} × ${priceFormat.format(tour.price)} per person`;
+  summaryTotal.textContent = priceFormat.format(tour.price * people);
   summary.hidden = false;
 }
 
-// Called by a "Book" button on a tour card (see js/tours.js)
+// Called by a "Book" button on a destination flip card (see js/destinations.js)
 function chooseTour(id) {
   if (!toursLoaded) {
     pendingTourId = id; // chosen as soon as the tours arrive
@@ -145,7 +173,7 @@ function chooseTour(id) {
 async function loadTours() {
   const { data, error } = await supabase
     .from("tours")
-    .select("id, title, price, start_date, destination:destinations(name, country)")
+    .select("id, title, price, start_date, days, destination:destinations(name, country)")
     .order("start_date", { ascending: true, nullsFirst: false }); // soonest first, no date last
 
   if (error) {
@@ -211,7 +239,8 @@ function validate() {
 function setSaving(on) {
   saving = on;
   submitBtn.disabled = on;
-  submitBtn.textContent = on ? "Sending…" : "Send booking";
+  submitBtn.textContent = on ? "Sending…" : "Book this trip";
+  updateSubmitHint();
 }
 
 function resetForm() {
@@ -270,9 +299,15 @@ async function handleSubmit(e) {
     return;
   }
 
-  successText.textContent =
-    `Your booking for ${tour.title} is saved with status ${data.status}. ` +
-    `Total: ${priceFormat.format(data.total_price)}.`;
+  successText.replaceChildren(
+    `${tour.title} · status ${data.status}`,
+    document.createElement("br"),
+    "Total: "
+  );
+  const total = document.createElement("strong");
+  total.className = "form-success-total";
+  total.textContent = priceFormat.format(data.total_price);
+  successText.append(total);
   resetForm();
   success.hidden = false;
 }
@@ -291,13 +326,13 @@ $("#form-reset").addEventListener("click", () => {
 });
 
 // "Book" buttons on tour cards. One listener on the page also works for
-// cards that js/tours.js adds later, after the data arrives from Supabase.
+// cards that js/destinations.js adds later, after the data arrives from Supabase.
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-tour-id]");
   if (btn) chooseTour(btn.dataset.tourId);
 });
 
-// The hero "Quick search" in js/main.js changes Travelers; keep the price up to date
+// Keep the price up to date when the number of travelers changes
 travelersInput.addEventListener("change", updateSummary);
 
 // Logged in or out (also when it changes in another tab)
