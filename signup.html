@@ -26,12 +26,18 @@
   </header>
 
   <main class="auth-main">
-    <div class="auth-card">
-      <p class="eyebrow">Start exploring</p>
-      <h1 class="auth-title">Create your account</h1>
-      <p class="auth-lead">Sign up to book tours and manage your trips.</p>
+    <div class="auth-card welcome-card">
+      <!-- Travel photo with a curved bottom edge (decorative) -->
+      <div class="welcome-photo">
+        <img src="./image/im01.jpeg" alt="" width="678" height="452" />
+      </div>
 
-      <form id="signup-form" class="auth-form" novalidate>
+      <div class="welcome-body">
+      <p class="eyebrow welcome-item" style="--i: 0">Start exploring</p>
+      <h1 class="auth-title welcome-item" style="--i: 0">Welcome to <span class="brand-highlight">Aventra Go</span></h1>
+      <p class="auth-lead welcome-item" style="--i: 1">Discover and book unforgettable tours with Aventra Go.</p>
+
+      <form id="signup-form" class="auth-form welcome-item" style="--i: 2" novalidate>
         <div class="field">
           <label for="signup-name">Full name</label>
           <input type="text" id="signup-name" name="fullName" autocomplete="name" required />
@@ -59,10 +65,11 @@
 
         <p class="auth-message" id="auth-message" role="alert" hidden></p>
 
-        <button type="submit" class="btn btn-block">Sign up</button>
+        <button type="submit" class="btn btn-block btn-large welcome-item" style="--i: 3">Create account</button>
       </form>
 
-      <p class="auth-switch">Already have an account? <a href="/login.html">Log in</a></p>
+      <p class="auth-switch welcome-item" style="--i: 4">Already have an account? <a href="/login.html">Log in</a></p>
+      </div>
     </div>
   </main>
 
