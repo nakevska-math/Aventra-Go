@@ -53,9 +53,11 @@ function hideMessage() {
 
 function setLoading(form, loading, label) {
   const button = $('button[type="submit"]', form);
-  if (!button.dataset.label) button.dataset.label = button.textContent;
+  // Arrow buttons: change only the text, so the arrow icon stays
+  const textEl = button.querySelector(".btn-arrow-label") || button;
+  if (!button.dataset.label) button.dataset.label = textEl.textContent;
   button.disabled = loading;
-  button.textContent = loading ? label : button.dataset.label;
+  textEl.textContent = loading ? label : button.dataset.label;
 }
 
 function clearErrorsOnInput(form) {

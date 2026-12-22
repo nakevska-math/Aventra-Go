@@ -239,7 +239,8 @@ function validate() {
 function setSaving(on) {
   saving = on;
   submitBtn.disabled = on;
-  submitBtn.textContent = on ? "Sending…" : "Book this trip";
+  // change only the text, so the arrow icon stays
+  (submitBtn.querySelector(".btn-arrow-label") || submitBtn).textContent = on ? "Sending…" : "Book this trip";
   updateSubmitHint();
 }
 
