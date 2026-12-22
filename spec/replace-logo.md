@@ -19,7 +19,7 @@ Both: every visitor (logged out, customer and admin) sees the logo in the header
 ## Functional requirements
 
 - The new logo image is used in the header logo link on every page: index.html, login.html, signup.html, my-bookings.html, admin-dashboard.html and admin-bookings.html.
-- The logo in the big footer of index.html (`.logo--light`) uses the new logo too.
+- The logo in the big footer of index.html (`.logo--light`) uses the full new logo, with the words "AVENTRA GO", large enough to read.
 - Only the "AG" symbol with the small airplane is used from the new image. It replaces both the old SVG mark (`.logo-mark`) and the text "Aventra**Go**": the logo is the symbol alone, with no text next to it. The words "AVENTRA GO" under the symbol in the image are not shown either.
 - The image has a transparent background. The web copy is cropped to the "AG" symbol with the airplane, with no wide empty space around it, so the header color shows through.
 - On dark backgrounds (the log-in page with the smoke background and the dark footer of index.html), a light version of the same symbol is shown using a CSS filter. No second image file is added.
@@ -82,7 +82,8 @@ No database change. No new tables or columns.
 
 Decided:
 - Dark backgrounds (log-in page, dark footer): a light version of the symbol made with a CSS filter, no new file.
-- Header and footer: only the "AG" symbol with the small airplane, in place of the old mark and the text "Aventra**Go**" (no text next to it).
+- Header: only the "AG" symbol with the small airplane, in place of the old mark and the text "Aventra**Go**" (no text next to it). At header size (about 40 px) the words of the full logo would be about 5 px high and unreadable.
+- Big footer of index.html: the full logo with the words "AVENTRA GO" under the symbol, about 120 px high (letters about 15 px), in white on the dark footer.
 
 Still open:
 - Should the "AG" symbol also become the favicon (browser tab icon)?

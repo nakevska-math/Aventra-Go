@@ -782,8 +782,10 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .site-footer a { display: block; text-decoration: none; margin-bottom: 0.45rem; transition: color 0.2s; }
 .site-footer a:hover { color: var(--coral); }
 .logo--light { color: var(--white); margin-bottom: 1rem; }
-/* Dark backgrounds (footer, log in page): a white version of the same image */
-.logo--light .logo-mark,
+/* Big footer: the full logo with the words AVENTRA GO (image/logo-full.png) */
+.logo-full { display: block; height: 120px; width: auto; }
+/* Dark backgrounds (footer, log in page): a white version of the image */
+.logo--light .logo-full,
 .smoke-page .logo .logo-mark { filter: brightness(0) invert(1); }
 .newsletter { display: flex; gap: 0.5rem; }
 .newsletter input {
