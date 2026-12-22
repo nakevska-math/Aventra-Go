@@ -108,7 +108,7 @@ p  { margin: 0 0 1em; }
 .btn-ghost:hover { background: var(--teal); color: var(--navy); box-shadow: none; }
 
 /* Arrow button: a text pill + a round pill with an arrow (↗).
-   On hover both turn navy, the arrow flies out to the right and a new one comes in from the left.
+   On hover both turn teal (navy text), the arrow flies out to the right and a new one comes in from the left.
    HTML: <button class="btn btn-arrow"><span class="btn-arrow-label">Text</span>
          <span class="btn-arrow-icon" aria-hidden="true"><svg class="arrow-out">…</svg><svg class="arrow-in">…</svg></span></button> */
 .btn-arrow,
@@ -142,7 +142,7 @@ p  { margin: 0 0 1em; }
 .btn-arrow:not(:disabled):hover .btn-arrow-label,
 .btn-arrow:not(:disabled):hover .btn-arrow-icon,
 .btn-arrow:focus-visible .btn-arrow-label,
-.btn-arrow:focus-visible .btn-arrow-icon { background: var(--navy); color: var(--white); }
+.btn-arrow:focus-visible .btn-arrow-icon { background: var(--teal); color: var(--navy); }
 .btn-arrow:not(:disabled):hover .arrow-out,
 .btn-arrow:focus-visible .arrow-out { transform: translateX(2.5rem); }
 .btn-arrow:not(:disabled):hover .arrow-in,
