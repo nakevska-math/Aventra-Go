@@ -41,24 +41,28 @@ Always handle `error` (show a friendly message on the card, e.g. "Could not load
 - Any new view/function goes in a migration, is security_invoker (or checks is_admin()), and is listed in CLAUDE.md.
 
 ## Step 3. The card in the Aventra Go design
-HTML (inside `.stat-grid` in admin-dashboard.html): a small icon, the big number, a short label and a note.
-```html
-<article class="stat-card dash-item" id="card-<name>" style="--i: <next number>">
-  <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- simple line icon --></svg></span>
-  <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
-  <p class="stat-label">Revenue</p>
-  <p class="stat-note">From Confirmed bookings</p>
-</article>
-```
-- Icon colors: `.stat-icon` (light teal) or `.stat-icon--coral` (light coral); alternate them along the row.
-- For grouped data (per status, per destination) do not squeeze a list into a card: add a `.dash-panel` section instead. Statuses use the CSS donut (`renderPerStatus`, conic-gradient with `--coral` / `--teal` / `--error`, legend with count and %); other groups use `barList()` (horizontal CSS bars). No chart library.
+The dashboard has 4 number cards in `.kpi-grid` (admin-dashboard.html). Each card is a `<button>`: clicking it shows its figure in the big line chart. A card only works for a figure that can be added up per booking (a count or a sum), because the page also draws it week by week and against the year before. A figure without dates (e.g. number of tours) does not fit a card: put it in a `.dash-panel` section instead, or talk to the user first.
 
-CSS already exists in css/style.css under "Admin dashboard" (only existing variables): cards and panels are white, `border-radius: var(--radius-xl)` (24px), `box-shadow: var(--shadow-soft)`, generous padding, on a `--sand` page background. Reuse these classes; do not add new colors or fonts.
-- `--i` is the card's place in the fade-in order (80ms apart); give the new card the next number and move the panels after it up by one.
-- Show the number with `setCard(id, value, format)` and pass a number, not text: it puts the real value in a visually hidden span for screen readers and counts up the visible copy (`countFormat` for counts, `moneyFormat` for €). Use `setCardText(id, "Could not load")` for errors.
-- Formatting: money with `Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" })` like js/admin-bookings.js; numbers with `toLocaleString`.
-- Set text with `textContent`, never `innerHTML`.
-- No new colors, fonts or logo changes. Check it on mobile (one column).
+1. HTML, inside `.kpi-grid` (only `<span>` inside a button):
+```html
+<button type="button" class="kpi-card dash-item" id="kpi-<name>" data-metric="<name>" aria-pressed="false" style="--i: <next number>">
+  <span class="kpi-top">
+    <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><!-- simple line icon --></svg></span>
+    <span class="kpi-label">Revenue</span>
+    <span class="kpi-radio" aria-hidden="true"><span></span></span>
+  </span>
+  <span class="kpi-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></span>
+  <span class="kpi-foot" data-foot></span>
+  <span class="kpi-spark" data-spark aria-hidden="true"></span>
+</button>
+```
+   Icon colors: `.kpi-icon` (light teal), `.kpi-icon--coral`, `.kpi-icon--red`.
+2. JS (js/admin-dashboard.js): add the figure to `METRICS` (`label`, `chart` title, `invert` = true when less is better, `value(b)` = how much one booking adds, `format`, `short`, `axis`, `empty` text), add its id to `METRIC_ORDER`, and add its small grey line to `kpiContext()`. buildView() then makes the total, the year before and the weekly line for you; renderKpis() shows it.
+3. More than 4 cards: change the grid columns in css/style.css (`.kpi-grid`) and check tablet and phone.
+
+Grouped data (per status, per destination) does not go in a card: add a `.dash-panel` section with `.panel-head` (title, `.panel-sub` and a `.year-key`). Statuses use the SVG donut (`renderDonut`), lists use bars (`renderTours`) or columns (`renderDestinations`). No chart library.
+
+Design rules: only existing variables and fonts in css/style.css (white cards with `border: 1px solid var(--line)`, `border-radius: var(--radius)`, `box-shadow: var(--shadow-soft)` on the `--sand` page). Set text with `textContent`, never `innerHTML`. Screen readers get the real number in a `.sr-only` span; only the aria-hidden copy counts up. Money with `Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" })`. Check it on mobile (one column).
 
 ## Step 4. Test that the number matches the data
 1. Ground truth: run the same rule as SQL in the Supabase SQL Editor (it ignores RLS, so it sees everything), e.g.

@@ -28,11 +28,13 @@
 
   <main class="bookings-main">
     <div class="container dashboard-container">
-      <!-- Greeting: js/admin-dashboard.js writes the admin's first name and today's date -->
+      <!-- Greeting: js/admin-dashboard.js writes the admin's first name, today's date and a one-sentence summary -->
       <div class="dash-hello">
-        <p class="eyebrow">Aventra Go team</p>
+        <p class="eyebrow dash-date">Report as of <time id="dash-date"></time></p>
         <h1 class="auth-title dash-greeting" id="dash-greeting">Overview</h1>
-        <p class="dash-date"><time id="dash-date"></time></p>
+        <!-- The summary changes with the filters; screen readers get a calmer copy (updated after a short pause) -->
+        <p class="dash-lede" id="dash-lede" aria-hidden="true"></p>
+        <p class="sr-only" id="dash-lede-sr" aria-live="polite"></p>
       </div>
 
       <!-- Shown only to admins (js/admin-dashboard.js) -->
@@ -44,42 +46,105 @@
       <p class="auth-message auth-message--error" id="dashboard-message" role="status" hidden></p>
       <div class="tour-status" id="dashboard-status" role="status" hidden></div>
       <!-- Said by screen readers only: the grey skeleton boxes are hidden from them -->
-      <p class="visually-hidden" id="dashboard-live" role="status">Loading the dashboard…</p>
+      <p class="sr-only" id="dashboard-live" role="status">Loading the dashboard…</p>
 
       <!-- Visible from the start with skeleton placeholders; hidden again if the user is not an admin -->
       <div class="dashboard" id="dashboard" aria-busy="true">
-        <!-- Number cards (see .claude/skills/new-dashboard-card/SKILL.md) -->
-        <div class="stat-grid">
-          <article class="stat-card dash-item" id="card-revenue" style="--i: 0">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6.5A6 6 0 1 0 17 17.5"/><path d="M4 10.5h9M4 13.5h9"/></svg></span>
-            <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
-            <p class="stat-label">Revenue</p>
-            <p class="stat-note">From Confirmed bookings</p>
-          </article>
-          <article class="stat-card dash-item" id="card-active" style="--i: 1">
-            <span class="stat-icon stat-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span>
-            <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
-            <p class="stat-label">Active bookings</p>
-            <p class="stat-note">Pending + Confirmed</p>
-          </article>
-          <article class="stat-card dash-item" id="card-travelers" style="--i: 2">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span>
-            <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
-            <p class="stat-label">Travelers</p>
-            <p class="stat-note">In active bookings</p>
-          </article>
-          <article class="stat-card dash-item" id="card-tours" style="--i: 3">
-            <span class="stat-icon stat-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
-            <p class="stat-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></p>
-            <p class="stat-label">Tours</p>
-            <p class="stat-note">In the catalogue</p>
-          </article>
-        </div>
 
-        <!-- Statistics sections -->
-        <div class="dash-grid">
-          <section class="dash-panel dash-item" id="panel-status" style="--i: 4" aria-labelledby="panel-status-title">
-            <h2 class="dash-title" id="panel-status-title">Bookings per status</h2>
+        <!-- Filters: period buttons and status chips (filled by js/admin-dashboard.js) -->
+        <section class="dash-panel dash-filters dash-item" style="--i: 0" aria-label="Filters">
+          <div class="filters-top">
+            <div class="filter-field">
+              <p class="filter-label" id="period-label">Period</p>
+              <div class="seg-scroll">
+                <div class="seg" role="group" aria-labelledby="period-label" id="period-presets">
+                  <span class="skeleton skeleton--seg" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <div class="filter-field">
+              <p class="filter-label" id="status-label">Status</p>
+              <div class="chips" role="group" aria-labelledby="status-label" id="status-chips">
+                <span class="skeleton skeleton--seg" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="range-line">
+            <p><strong class="range-text" id="range-text"></strong><span id="range-note"></span></p>
+            <button type="button" class="link-btn" id="filters-reset" hidden>Reset filters</button>
+          </div>
+        </section>
+
+        <!-- 4 number cards (KPIs). Each card is a button: it chooses what the big chart shows.
+             See .claude/skills/new-dashboard-card/SKILL.md -->
+        <section class="kpi-grid" aria-label="Key figures. Choose one to show it in the chart below.">
+          <button type="button" class="kpi-card dash-item is-on" id="kpi-revenue" data-metric="revenue" aria-pressed="true" style="--i: 1">
+            <span class="kpi-top">
+              <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6.5A6 6 0 1 0 17 17.5"/><path d="M4 10.5h9M4 13.5h9"/></svg></span>
+              <span class="kpi-label">Revenue</span>
+              <span class="kpi-radio" aria-hidden="true"><span></span></span>
+            </span>
+            <span class="kpi-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></span>
+            <span class="kpi-foot" data-foot></span>
+            <span class="kpi-spark" data-spark aria-hidden="true"></span>
+          </button>
+          <button type="button" class="kpi-card dash-item" id="kpi-bookings" data-metric="bookings" aria-pressed="false" style="--i: 2">
+            <span class="kpi-top">
+              <span class="kpi-icon kpi-icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span>
+              <span class="kpi-label">Bookings</span>
+              <span class="kpi-radio" aria-hidden="true"><span></span></span>
+            </span>
+            <span class="kpi-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></span>
+            <span class="kpi-foot" data-foot></span>
+            <span class="kpi-spark" data-spark aria-hidden="true"></span>
+          </button>
+          <button type="button" class="kpi-card dash-item" id="kpi-travelers" data-metric="travelers" aria-pressed="false" style="--i: 3">
+            <span class="kpi-top">
+              <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span>
+              <span class="kpi-label">Travelers</span>
+              <span class="kpi-radio" aria-hidden="true"><span></span></span>
+            </span>
+            <span class="kpi-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></span>
+            <span class="kpi-foot" data-foot></span>
+            <span class="kpi-spark" data-spark aria-hidden="true"></span>
+          </button>
+          <button type="button" class="kpi-card dash-item" id="kpi-cancelled" data-metric="cancelled" aria-pressed="false" style="--i: 4">
+            <span class="kpi-top">
+              <span class="kpi-icon kpi-icon--red" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>
+              <span class="kpi-label">Cancelled bookings</span>
+              <span class="kpi-radio" aria-hidden="true"><span></span></span>
+            </span>
+            <span class="kpi-value" data-value><span class="skeleton skeleton--value" aria-hidden="true"></span></span>
+            <span class="kpi-foot" data-foot></span>
+            <span class="kpi-spark" data-spark aria-hidden="true"></span>
+          </button>
+        </section>
+
+        <!-- Big line chart: the chosen KPI, week by week, this year against the year before -->
+        <section class="dash-panel dash-item" id="panel-trend" style="--i: 5" aria-labelledby="trend-title">
+          <header class="panel-head">
+            <div>
+              <h2 class="dash-title" id="trend-title">Revenue, week by week</h2>
+              <p class="panel-sub">Each point adds up the seven days before it. Choose another card above to chart it.</p>
+            </div>
+            <ul class="year-key" aria-hidden="true">
+              <li><span class="key-line"></span>This year</li>
+              <li><span class="key-dash"></span>Year before</li>
+            </ul>
+          </header>
+          <div data-body>
+            <span class="skeleton skeleton--chart" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <div class="dash-grid3">
+          <section class="dash-panel dash-item" id="panel-status" style="--i: 6" aria-labelledby="panel-status-title">
+            <header class="panel-head">
+              <div>
+                <h2 class="dash-title" id="panel-status-title">Bookings per status</h2>
+                <p class="panel-sub">Choose a status to hold it in view.</p>
+              </div>
+            </header>
             <div data-body>
               <div class="skeleton-donut" aria-hidden="true">
                 <span class="skeleton skeleton--ring"></span>
@@ -87,25 +152,67 @@
               </div>
             </div>
           </section>
-          <section class="dash-panel dash-item" id="panel-destinations" style="--i: 5" aria-labelledby="panel-destinations-title">
-            <h2 class="dash-title" id="panel-destinations-title">Travelers per destination</h2>
+          <section class="dash-panel dash-item" id="panel-tours" style="--i: 6" aria-labelledby="panel-tours-title">
+            <header class="panel-head">
+              <div>
+                <h2 class="dash-title" id="panel-tours-title">Most booked tours</h2>
+                <p class="panel-sub">Active bookings (Pending + Confirmed).</p>
+              </div>
+              <ul class="year-key" aria-hidden="true">
+                <li><span class="key-bar"></span>This year</li>
+                <li><span class="key-mark"></span>Year before</li>
+              </ul>
+            </header>
             <div data-body>
               <div class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span></div>
             </div>
           </section>
-          <section class="dash-panel dash-panel--wide dash-item" id="panel-tours" style="--i: 6" aria-labelledby="panel-tours-title">
-            <h2 class="dash-title" id="panel-tours-title">Most booked tours</h2>
+          <section class="dash-panel dash-item" id="panel-destinations" style="--i: 6" aria-labelledby="panel-destinations-title">
+            <header class="panel-head">
+              <div>
+                <h2 class="dash-title" id="panel-destinations-title">Travelers per destination</h2>
+                <p class="panel-sub">Travelers in active bookings.</p>
+              </div>
+              <ul class="year-key" aria-hidden="true">
+                <li><span class="key-bar"></span>This year</li>
+                <li><span class="key-bar key-bar--prev"></span>Year before</li>
+              </ul>
+            </header>
             <div data-body>
               <div class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--bar"></span></div>
-            </div>
-          </section>
-          <section class="dash-panel dash-panel--wide dash-item" id="panel-latest" style="--i: 7" aria-labelledby="panel-latest-title">
-            <h2 class="dash-title" id="panel-latest-title">Latest 5 bookings</h2>
-            <div data-body>
-              <div class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span></div>
             </div>
           </section>
         </div>
+
+        <!-- All bookings of the period: search, status filter, sort and pages -->
+        <section class="dash-panel dash-item" id="panel-bookings" style="--i: 7" aria-labelledby="panel-bookings-title">
+          <div class="table-toolbar">
+            <header class="panel-head">
+              <div>
+                <h2 class="dash-title" id="panel-bookings-title">Bookings</h2>
+                <p class="panel-sub">Every booking made in the chosen period. Choose a column heading to sort by it.</p>
+              </div>
+            </header>
+            <div class="table-tools" id="table-tools" hidden>
+              <label class="table-search">
+                <span class="sr-only">Find a booking by customer, tour or destination</span>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.25"/><path d="m10.2 10.2 3.3 3.3"/></svg>
+                <input type="search" id="table-query" placeholder="Find a booking" autocomplete="off" />
+              </label>
+              <div class="seg-scroll">
+                <div class="seg" role="group" aria-label="Status in the table" id="table-status"></div>
+              </div>
+            </div>
+          </div>
+          <div data-body>
+            <div class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span><span class="skeleton skeleton--row"></span></div>
+          </div>
+        </section>
+
+        <p class="dash-footnote">
+          Bookings are counted on the day they were made. Revenue counts only Confirmed bookings; travelers count only active bookings (Pending + Confirmed).
+          Every figure is compared with the same dates one year earlier.
+        </p>
       </div>
     </div>
   </main>
