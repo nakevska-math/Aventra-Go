@@ -197,3 +197,15 @@ None. All questions were answered by the user:
 - One "Admin" link in the header opens the dashboard; inside the admin area two tabs: "Overview" and "Bookings".
 - Added: a destination filter on the Bookings tab, next to the status filter.
 - Assumption to confirm: the "Travelers" card counts travelers in active bookings (Pending + Confirmed), the same rule as "Active bookings".
+
+## Update: report look (branch `feature/dashboard`)
+
+The Overview tab was redesigned as a report. It replaces the parts above where they differ:
+
+- **Filters**: period buttons Full year / Half year / Quarter / 30 days (each ends today, Full year is the default) and status chips All / Pending / Confirmed / Cancelled with counts. "Reset filters" brings back Full year and All. A booking belongs to the day it was made (`created_at`).
+- **Number cards**: Revenue (Confirmed), Bookings, Travelers (active bookings) and **Cancelled bookings**, which replaces the "Tours" card (a tour count has no dates, so it cannot be compared with the year before). Each card shows the change against the same dates one year earlier (green when better, red when worse, "—" when the year before has no data) and a small sparkline. Clicking a card shows its figure in the line chart.
+- **Line chart**: the chosen figure, each point = the 7 days up to that day; this year as a full line, the year before dashed. Tooltip on hover; keyboard: focus the chart and use the arrow keys (Shift = a week).
+- **Bookings per status**: SVG donut with a legend; hover or click a status to hold it in view.
+- **Most booked tours** (top 6, active bookings) as bars with a mark for the year before; **Travelers per destination** (top 6) as columns, this year and the year before.
+- **Bookings table** (replaces "Latest 5 bookings"): every booking of the period, search by customer, tour or destination, status filter with counts, sortable columns, 10 rows per page.
+- No new tables, views or migrations; the same RLS rules apply.
